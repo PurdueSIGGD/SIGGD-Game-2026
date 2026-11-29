@@ -25,8 +25,10 @@ public class GenericBoss : MonoBehaviour, IDamageable
 
     [SerializeField] private int bossSectionsCount;
     [SerializeField] private GameObject bossSectionPrefab;
-    [SerializeField] private float yOffset = -50;
+    [SerializeField] private float xOffset;
+    [SerializeField] private float yOffset;
     [SerializeField] private List<GameObject> sectionList = new();
+    private Vector2 sectionSize; // stored at x, y
 
     /// <summary>
     /// Applies damage done to boss and updates related parts (i.e. health, phase, death)
@@ -98,13 +100,7 @@ public class GenericBoss : MonoBehaviour, IDamageable
     }
     void Start()
     {
-        Vector3 sectionPosition = new Vector3((-(bossSectionPrefab.transform.localScale.x * bossSectionsCount) / 2) - (bossSectionPrefab.transform.localScale.x / 2), yOffset, 0);
-        for (int i = 0; i < bossSectionsCount; i++)
-        {
-            sectionPosition.x += bossSectionPrefab.transform.localScale.x;
-            GameObject section = Instantiate(bossSectionPrefab, sectionPosition, Quaternion.identity);
-            sectionList.Add(section);
-        }
+        SpawnBoss(bossSectionPrefab, bossSectionsCount, xOffset, yOffset);
         
         Debug.Assert(bossData.PhaseHealthBoundaries.Length > 0, "Missing Full Health Phase");
         MaxHealth = bossData.PhaseHealthBoundaries[0];
@@ -112,6 +108,12 @@ public class GenericBoss : MonoBehaviour, IDamageable
         AttackLoop(this.GetCancellationTokenOnDestroy()).Forget();
 
         AudioManager.PlayTrack(bossData.BossSoundTrack);
+    }
+
+    private void FixedUpdate()
+    {
+        // check all players positions every frame and call subsections to do attacks?
+
     }
 
     /// <summary>
@@ -132,6 +134,23 @@ public class GenericBoss : MonoBehaviour, IDamageable
     public void ResetHealth()
     {
         throw new System.NotImplementedException();
+    }
+
+    private void SpawnBoss(GameObject bossSectionPrefab, int segmentCount, float xOffset, float yOffset)
+    {
+        sectionList.Clear();
+
+        SpriteRenderer sectionSR = bossSectionPrefab.GetComponent<SpriteRenderer>();
+        sectionSize = sectionSR.bounds.size;
+
+        // put all pieces of boss into scene together
+        Vector3 sectionPosition = new Vector3(((-(sectionSize.x * segmentCount) / 2) - (sectionSize.x / 2)) + xOffset, -sectionSize.y + yOffset, 0);
+        for (int i = 0; i < segmentCount; i++)
+        {
+            sectionPosition.x += sectionSize.x;
+            GameObject section = Instantiate(bossSectionPrefab, sectionPosition, Quaternion.identity);
+            sectionList.Add(section);
+        }
     }
 }
 
