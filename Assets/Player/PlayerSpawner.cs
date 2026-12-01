@@ -13,15 +13,16 @@ namespace PlayerSystem
         [SerializeField] private GameObject boss;
         private List<int> availablePositions;
 
-        void Start()
+        void Awake()
         {
             availablePositions = new List<int>();
-            for (int i = 0; i < spawnPositions.Length; i++)
-            {
-                availablePositions.Add(i);
-            }
+        }
 
-            // TESTING
+        void Start()
+        {
+            MakeAvailablePositions();
+
+            // FOR TESTING
             SpawnPlayer(Character.Scope);
             SpawnPlayer(Character.Scope);
         }
@@ -41,9 +42,22 @@ namespace PlayerSystem
             int randomIndex = Random.Range(0, availablePositions.Count);
             Player newPlayer = Instantiate(CharacterPrefabRegistry.Prefabs[character], spawnPositions[availablePositions[randomIndex]], Quaternion.identity);
             availablePositions.RemoveAt(randomIndex);
+
             // Initialize player information
             newPlayer.Death.SetBoss(boss);
             // Inventory info?
+        }
+
+        /// <summary>
+        /// Fills availablePositions list to allow for spawning at all possible points.
+        /// </summary>
+        void MakeAvailablePositions()
+        {
+            availablePositions.Clear();
+            for (int i = 0; i < spawnPositions.Length; i++)
+            {
+                availablePositions.Add(i);
+            }
         }
     }
 }
