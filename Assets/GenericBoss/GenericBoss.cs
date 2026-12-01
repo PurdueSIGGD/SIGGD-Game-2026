@@ -5,9 +5,10 @@ using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using System.Linq;
 using System.Collections.Generic;
+using Extensions.Singleton;
 
 
-public class GenericBoss : MonoBehaviour, IDamageable
+public class GenericBoss : Singleton<GenericBoss>, IDamageable
 {
     [SerializeField] private BossData bossData;
     public UnityEvent<DamageContext> OnBossTakeDamage;
