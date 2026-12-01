@@ -7,6 +7,8 @@ public class ProjectileManager : Singleton<ProjectileManager>
 {
     public ObjectPool<GameObject> ProjectilePool;
 
+    private NetworkObject bulletNetworkObject;
+
     [SerializeField] private GameObject bulletPrefab;
 
     protected override void Awake()
@@ -29,7 +31,7 @@ public class ProjectileManager : Singleton<ProjectileManager>
     {
         // we dont have a way to access transform or rotation so we just 0 them for now and theyll get set when the bullet values are populated
         GameObject newBullet = Instantiate(bulletPrefab, Vector3.zero, Quaternion.identity);
-        var bulletNetworkObject = newBullet.GetComponent<NetworkObject>();
+        bulletNetworkObject = newBullet.GetComponent<NetworkObject>();
         bulletNetworkObject.Spawn();
         newBullet.SetActive(false);
         return newBullet;
@@ -38,6 +40,11 @@ public class ProjectileManager : Singleton<ProjectileManager>
     private void OnRelease(GameObject pooledObject)
     {
         pooledObject.SetActive(false);
+        // assuming this is when the bullet is despawned
+        if (bulletNetworkObject != null && bulletNetworkObject.IsSpawned)
+        {
+            bulletNetworkObject.Despawn();
+        }
 
         Rigidbody2D bulletRigidbody = pooledObject.GetComponent<Rigidbody2D>();
         bulletRigidbody.linearVelocity = Vector3.zero;
@@ -47,11 +54,17 @@ public class ProjectileManager : Singleton<ProjectileManager>
     private void OnGet(GameObject pooledObject)
     {
         pooledObject.SetActive(true);
+        // assuming this is when the bullet is spawned
+        if (!bulletNetworkObject.IsSpawned && bulletNetworkObject != null)
+        {
+            bulletNetworkObject.Spawn();
+        }
     }
 
     // if above max pool size or pool needs to destroy an object it will use this, might not be needed but good to have
     private void OnDestroyItem(GameObject pooledObject)
     {
+        // NetworkManager.Singleton.prefabHandler.RemoveHandler(prefabToSpawn);
         Destroy(pooledObject);
     }
 
