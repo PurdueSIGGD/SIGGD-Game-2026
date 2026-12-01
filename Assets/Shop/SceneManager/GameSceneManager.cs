@@ -1,13 +1,11 @@
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameSceneManager : SerializedMonoBehaviour
 {
-    //odin inspector 
     public enum gameScenes {
         MainMenu,
         BossOne,
@@ -35,15 +33,15 @@ public class GameSceneManager : SerializedMonoBehaviour
     }
 
 
-    [OdinSerialize] Dictionary<gameScenes, SceneAsset> sceneList = new Dictionary<gameScenes, SceneAsset>();
+    [OdinSerialize] Dictionary<gameScenes, SceneInfo> sceneList;
 
 
 
     public void LoadScene(gameScenes sceneType) 
     {
-        if (sceneList.TryGetValue(sceneType, out SceneAsset scene))
+        if (sceneList.TryGetValue(sceneType, out SceneInfo scene))
         {
-            SceneManager.LoadScene(scene.name);
+            SceneManager.LoadScene(scene.SceneName);
         }
         else
         {
