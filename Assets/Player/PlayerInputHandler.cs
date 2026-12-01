@@ -30,6 +30,7 @@ namespace PlayerSystem
 
         // ONLINE MULTIPLAYER TESTING VARIABLES
         static ulong playerCount = 0;
+        private bool privateIsOwner = false;
         // END OF ONLINE MULITPLAYER TESTING VARIABLES
 
         /**
@@ -64,10 +65,12 @@ namespace PlayerSystem
             
             if (NetworkManager.Singleton.LocalClientId == playerCount) {
                 playerInput.enabled = true;
+                privateIsOwner = true;
                 Debug.Log("input enabled");
             }
             else {
                 playerInput.enabled = false;
+                privateIsOwner = false;
                 Debug.Log("input disabled");
                 Debug.Log(NetworkManager.Singleton.LocalClientId + ", " + playerCount); // TESTING DEBUG
             }
@@ -112,6 +115,7 @@ namespace PlayerSystem
 
         private Vector2 GetPointerWorldPosition()
         {
+            if (!privateIsOwner) {return Vector2.zero;}
             Camera camera = Camera.main;
             Vector2 screenPosition = pointAction.ReadValue<Vector2>();
 
@@ -122,18 +126,18 @@ namespace PlayerSystem
 
         private void OnFirePerformed(InputAction.CallbackContext context) 
         {
-            if (!IsOwner) {return;}
+            if (!privateIsOwner) {return;}
             FirePressed?.Invoke();
         }
         private void OnUseToolPerformed(InputAction.CallbackContext context) 
         {
-            if (!IsOwner) {return;}
+            if (!privateIsOwner) {return;}
             UseToolPressed?.Invoke();
         }
 
         private void OnUseToolAltPerformed(InputAction.CallbackContext context) 
         {
-            if (!IsOwner) {return;}
+            if (!privateIsOwner) {return;}
             UseToolAltPressed?.Invoke();
         }
     }
