@@ -111,7 +111,7 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
         AudioManager.PlayTrack(bossData.BossSoundTrack);
     }
 
-    private async void AttackAll(CancellationToken token)
+    private async UniTask AttackAll(CancellationToken token)
     {
         // check all players positions every frame and call subsections to do attacks?
         foreach (Player p in PlayerRegistry.Players)
@@ -121,7 +121,6 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
             var firePoint = closest.transform.Cast<Transform>().Select(t => t.gameObject).ToList().OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position)).FirstOrDefault();
             BossAttack attack = CalculateRandomBossAttack();
             if (attack == null) continue;
-            Debug.Log("Attack");
             await attack.Shoot(gameObject, firePoint.transform.position).AttachExternalCancellation(token);
         }
     }
@@ -137,7 +136,7 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
             //BossAttack attack = CalculateRandomBossAttack();
             //if (attack == null) return;
             //await attack.Shoot(gameObject, transform.position).AttachExternalCancellation(token);
-            AttackAll(token);
+            await AttackAll(token).AttachExternalCancellation(token);
             //await UniTask.Delay(Mathf.FloorToInt(attack.Cooldown * 1000), cancellationToken: token);
             //Temporary 2000: until individual cooldowns
             await UniTask.Delay(Mathf.FloorToInt(2000), cancellationToken: token);

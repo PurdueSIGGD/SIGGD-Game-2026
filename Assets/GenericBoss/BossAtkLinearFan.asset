@@ -18,11 +18,5 @@ MonoBehaviour:
   <ProjectileCount>k__BackingField: 12
   <Delay>k__BackingField: 500
   <InitAngle>k__BackingField: 180
-  <AngleOffset>k__BackingField: 15
+  <AngleOffset>k__BackingField: -15
   <HOffset>k__BackingField: 0
-  <TargetLayerMask>k__BackingField:
-    serializedVersion: 2
-    m_Bits: 768
-  <IgnorePlayerMask>k__BackingField:
-    serializedVersion: 2
-    m_Bits: 3072

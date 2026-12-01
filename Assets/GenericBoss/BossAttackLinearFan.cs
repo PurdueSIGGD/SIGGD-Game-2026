@@ -22,7 +22,7 @@ public class BossAttackLinearFan : BossAttack
         {
             AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_ShootScrap);
 
-            Vector2 angle = new Vector2((float) Math.Sin(newAngle), (float) Math.Cos(newAngle));
+            Vector2 angle = new Vector2((float) Math.Cos(newAngle), (float) Math.Sin(newAngle));
             ProjectileManager.Instance.ShootProjectileTowardsDirection(Pso, targetObject.transform, angle);
             newAngle = newAngle + AngleOffset * (float) Math.PI / 180;
             targetObject.transform.position = new Vector3(targetObject.transform.position.x + HOffset, position.y, 0);
