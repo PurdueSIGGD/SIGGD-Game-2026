@@ -17,6 +17,7 @@ namespace PlayerSystem
         private GameObject boss;
         [Tooltip("Layers to ignore while the player is a ghost.")]
         [SerializeField] private LayerMask layersToIgnore;
+        private LayerMask bossLayer;
 
         private Rigidbody2D rb;
         private Collider2D playerCollider;
@@ -28,6 +29,7 @@ namespace PlayerSystem
             playerHealth = GetComponent<PlayerHealth>();
             playerController = GetComponent<PlayerController>();
 
+            bossLayer = LayerMask.GetMask("Boss");
             ghostSpeed = 0;
         }
 
@@ -52,7 +54,7 @@ namespace PlayerSystem
                 {
                     Revive();
                 }
-                else if (collision.collider.CompareTag(Tags.Finish))
+                else if (collision.gameObject.layer == bossLayer)
                 {
                     RemovePlayer();
                 }

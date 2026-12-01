@@ -396,6 +396,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5862265467421199183, guid: 7c10f19edbfd3c74a8a504032a745bd6, type: 3}
+      propertyPath: layersToIgnore.m_Bits
+      value: 5376
+      objectReference: {fileID: 0}
     - target: {fileID: 6395204138503855043, guid: 7c10f19edbfd3c74a8a504032a745bd6, type: 3}
       propertyPath: m_Size.x
       value: 5
