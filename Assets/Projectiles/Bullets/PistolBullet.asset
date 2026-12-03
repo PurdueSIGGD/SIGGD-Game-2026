@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileScriptableObject
   IsExplosive: 0
   Damage: 5
-  Lifetime: 1500
+  Lifetime: 30
   Velocity: 5
   SpriteAngleOffset: 0
   ProjectileSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
@@ -24,10 +24,10 @@ MonoBehaviour:
   ProjectileScale: {x: 0.3, y: 0.3, z: 1.22}
   CollisionExcludes:
     serializedVersion: 2
-    m_Bits: 8705
+    m_Bits: 513
   BulletLayerSelector:
     serializedVersion: 2
-    m_Bits: 8192
-  BulletLayer: 13
-  HasSpline: 1
-  SplineContainer: {fileID: 3378207656104747078, guid: 1136ebd8463d2924d8163fc4345bd7fc, type: 3}
+    m_Bits: 0
+  BulletLayer: -2147483648
+  HasSpline: 0
+  SplineContainer: {fileID: 0}

@@ -23,7 +23,7 @@ public class Asteroid : MonoBehaviour
     {
         if ((startPos - rb.position).magnitude > 20f)
         {
-            Destroy(gameObject);
+            // Destroy(gameObject);
         }
     }
 

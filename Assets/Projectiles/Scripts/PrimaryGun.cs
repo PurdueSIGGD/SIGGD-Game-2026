@@ -43,6 +43,8 @@ public class PrimaryGun : MonoBehaviour
         if (Weapon != null)
         {
             CurrentAmmo = Weapon.AmmoCapacity;
+            if (Weapon.FireSpeed == 0) {Weapon.FireSpeed = 1;}
+            nextFireTime = 1/Weapon.FireSpeed;
         }
         else
         {
@@ -56,15 +58,18 @@ public class PrimaryGun : MonoBehaviour
     private void Update()
     {
         if (Weapon == null) return;
+        nextFireTime += Time.deltaTime;
+        // Debug.LogWarning(nextFireTime);
     }
 
     private void Fire()
     {
-        if (CurrentAmmo <= 0 || Time.time < nextFireTime)
+        if (CurrentAmmo <= 0 || nextFireTime < 1/Weapon.FireSpeed)
         {
             AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
             return;
         }
+        nextFireTime = 0;
 
         /*
         Vector2 mouseScreenPosition = InputManager.Instance.PointerScreenPosition;
