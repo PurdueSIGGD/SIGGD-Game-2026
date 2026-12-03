@@ -6,9 +6,9 @@ public abstract class ProjectileTool : Tool
     [SerializeField] protected Transform FirePoint;
     [SerializeField] protected Transform ArmRotatePoint;
 
-    RotateArmToAim aim;
+    PlayerAiming aim;
 
-    void Awake() => aim = ArmRotatePoint.GetComponent<RotateArmToAim>();
+    void Awake() => aim = ArmRotatePoint.GetComponent<PlayerAiming>();
 
     protected ToolProjectile Fire()
     {
@@ -19,7 +19,7 @@ public abstract class ProjectileTool : Tool
     {
         FirePoint = newFirepoint;
         ArmRotatePoint = newArmRotatePoint; // will be getting set to the same thing each time but needs to be set at least once
-        aim = ArmRotatePoint.GetComponent<RotateArmToAim>();
+        aim = ArmRotatePoint.GetComponent<PlayerAiming>();
     }
 
     //void OnDrawGizmos() { if (firePoint && aim)

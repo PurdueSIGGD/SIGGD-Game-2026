@@ -77,10 +77,10 @@ namespace PlayerSystem
          * cursor and gamepad players aim with the right stick.
          * </summary>
          */
-        public Vector2 GetAimDirection(Vector2 origin)
+        public Vector2 GetAimDirection(Vector2 origin, Camera camera)
         {
             Vector2 aim = playerInput.currentControlScheme == KeyboardMouseScheme
-                ? GetPointerWorldPosition() - origin : aimAction.ReadValue<Vector2>();
+                ? GetPointerWorldPosition(camera) - origin : aimAction.ReadValue<Vector2>();
 
             if (aim.sqrMagnitude > MinAimSqrMagnitude)
             {
@@ -89,9 +89,8 @@ namespace PlayerSystem
             return lastAimDirection;
         }
 
-        private Vector2 GetPointerWorldPosition()
+        private Vector2 GetPointerWorldPosition(Camera camera)
         {
-            Camera camera = Camera.main;
             Vector2 screenPosition = pointAction.ReadValue<Vector2>();
 
             // This will also work for perspective cameras
