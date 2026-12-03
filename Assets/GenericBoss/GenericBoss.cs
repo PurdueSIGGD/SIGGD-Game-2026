@@ -40,7 +40,8 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     /// <param name="context">Information about the damage done (i.e. damage amount, attacker, victim)</param>
     public void TakeDamage(DamageContext context)
     {
-        
+        // in case you think damage is broken because its not updating live in the inspector. click on something else then click back on boss to see the update
+
         CurrentHealth -= context.DamageAmount;
         OnBossTakeDamage?.Invoke(context);
 
@@ -101,6 +102,7 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
             });
         }
     }
+
     void Start()
     {
         SpawnBoss(bossSectionPrefab, bossSectionsCount, xOffset, yOffset);
@@ -168,7 +170,11 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
         for (int i = 0; i < segmentCount; i++)
         {
             sectionPosition.x += sectionSize.x;
-            GameObject section = Instantiate(bossSectionPrefab, sectionPosition, Quaternion.identity);
+
+            // make section as a child of the boss object for easy accessing later
+            GameObject section = Instantiate(bossSectionPrefab, transform);
+            section.transform.SetPositionAndRotation(sectionPosition, Quaternion.identity);
+
             sectionList.Add(section);
         }
     }
