@@ -8,8 +8,6 @@ public abstract class ProjectileTool : Tool
 
     PlayerAiming aim;
 
-    void Awake() => aim = ArmRotatePoint.GetComponent<PlayerAiming>();
-
     protected ToolProjectile Fire()
     {
         return ProjectileManager.Instance.ShootToolProjectile(ProjectileData, FirePoint, aim.AimDirection);
@@ -17,6 +15,7 @@ public abstract class ProjectileTool : Tool
 
     public virtual void Equip(Transform newFirepoint, Transform newArmRotatePoint)
     {
+        Debug.Log("arm rotate point exists: " + newArmRotatePoint == null);
         FirePoint = newFirepoint;
         ArmRotatePoint = newArmRotatePoint; // will be getting set to the same thing each time but needs to be set at least once
         aim = ArmRotatePoint.GetComponent<PlayerAiming>();
