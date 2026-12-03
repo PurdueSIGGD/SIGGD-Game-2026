@@ -13,7 +13,7 @@ public class BossAttackLinearFan : BossAttack
     [field: SerializeField] private float AngleOffset {get; set;} = 0f;
     [field: SerializeField] private float HOffset {get; set;} = 0f;
 
-    override public async UniTask Shoot(GameObject bossObject, Vector3 position)
+    override public async void Shoot(GameObject bossObject, Vector3 position)
     {
         GameObject targetObject = new GameObject();
         targetObject.transform.position = new Vector3(position.x, position.y, 0);

@@ -1444,7 +1444,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1541919323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1465,11 +1465,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   CurrentPhase: 0
-  bossSectionsCount: 0
-  bossSectionPrefab: {fileID: 0}
+  bossSectionsCount: 6
+  bossSectionPrefab: {fileID: 3022634222693466703, guid: 86ca9f1abdaff5045b77b4e21f4b8b7a, type: 3}
   xOffset: 0
   yOffset: 0
   sectionList: []
+  maxAttacksPerSection: 2
+  playerCooldown: 3
 --- !u!4 &1541919324
 Transform:
   m_ObjectHideFlags: 0

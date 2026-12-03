@@ -14,7 +14,7 @@ public class BossAttackLaser : BossAttack
     [field: SerializeField] private GameObject Laser {get; set;}
 
 
-    override public async UniTask Shoot(GameObject bossObject, Vector3 position)
+    override public async void Shoot(GameObject bossObject, Vector3 position)
     {
         AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_Laser);
         

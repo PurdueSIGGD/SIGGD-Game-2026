@@ -12,7 +12,7 @@ public class BossAttackBomb : BossAttack
     [field: SerializeField] private int Delay {get; set;} = 0;
 
     private System.Random rng = new System.Random();
-    override public async UniTask Shoot(GameObject bossObject, Vector3 position)
+    override public async void Shoot(GameObject bossObject, Vector3 position)
     {
         
         Player[] players = PlayerRegistry.Players;

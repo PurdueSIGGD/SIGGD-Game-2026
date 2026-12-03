@@ -30,6 +30,9 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     [SerializeField] private float yOffset;
     [SerializeField] private List<GameObject> sectionList = new();
     private Vector2 sectionSize; // stored at x, y
+    [SerializeField] private int maxAttacksPerSection; // Only Valid 0-(num of fire points per section) (don't choose 0; boss won't attack)
+
+    [SerializeField] private float playerCooldown;
 
     /// <summary>
     /// Applies damage done to boss and updates related parts (i.e. health, phase, death)
@@ -37,7 +40,6 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     /// <param name="context">Information about the damage done (i.e. damage amount, attacker, victim)</param>
     public void TakeDamage(DamageContext context)
     {
-        // TODO: check who dealt damage and if they're elegible to deal damage
         
         CurrentHealth -= context.DamageAmount;
         OnBossTakeDamage?.Invoke(context);
@@ -106,40 +108,46 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
         Debug.Assert(bossData.PhaseHealthBoundaries.Length > 0, "Missing Full Health Phase");
         MaxHealth = bossData.PhaseHealthBoundaries[0];
         CurrentHealth = MaxHealth;
-        AttackLoop(this.GetCancellationTokenOnDestroy()).Forget();
+        //AttackLoop(this.GetCancellationTokenOnDestroy()).Forget();
 
         AudioManager.PlayTrack(bossData.BossSoundTrack);
     }
 
-    private async UniTask AttackAll(CancellationToken token)
+    private void Update()
     {
-        // check all players positions every frame and call subsections to do attacks?
-        foreach (Player p in PlayerRegistry.Players)
-        {
-            if (p == null) continue;
-            var closest = sectionList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position)).FirstOrDefault();
-            var firePoint = closest.transform.Cast<Transform>().Select(t => t.gameObject).ToList().OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position)).FirstOrDefault();
-            BossAttack attack = CalculateRandomBossAttack();
-            if (attack == null) continue;
-            await attack.Shoot(gameObject, firePoint.transform.position).AttachExternalCancellation(token);
-        }
+        AttackLoop();
     }
 
     /// <summary>
     /// Continuously picks a random attack, waits for it to finish firing, then waits
     /// that attack's cooldown before the next one. Stops when the boss dies or is destroyed.
     /// </summary>
-    private async UniTaskVoid AttackLoop(CancellationToken token)
+    private void AttackLoop()
     {
-        while (IsAlive && !token.IsCancellationRequested)
+        if (IsAlive)
         {
-            //BossAttack attack = CalculateRandomBossAttack();
-            //if (attack == null) return;
-            //await attack.Shoot(gameObject, transform.position).AttachExternalCancellation(token);
-            await AttackAll(token).AttachExternalCancellation(token);
-            //await UniTask.Delay(Mathf.FloorToInt(attack.Cooldown * 1000), cancellationToken: token);
-            //Temporary 2000: until individual cooldowns
-            await UniTask.Delay(Mathf.FloorToInt(2000), cancellationToken: token);
+            foreach (Player p in PlayerRegistry.Players)
+            {
+                if (p == null) continue;
+                if (p.Controller.GetCooldown() > 0) continue;
+                var closest = sectionList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position)).FirstOrDefault();
+                if (closest.GetComponent<BossSection>().GetPointsInUse() >= maxAttacksPerSection) continue;
+                var firePoints = closest.transform.Cast<Transform>().Select(t => t.gameObject).ToList().OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
+                GameObject firePoint = null;
+                for (int i = 0; i < firePoints.Count(); i++)
+                {
+                    if (firePoints.ElementAt(i).GetComponent<BossFirePoint>().GetCooldown() <= 0) {
+                        firePoint = firePoints.ElementAt(i);
+                        break;
+                    }
+                }
+                BossAttack attack = CalculateRandomBossAttack();
+                if (attack == null) continue;
+                p.Controller.SetCooldown(playerCooldown);
+                firePoint.GetComponent<BossFirePoint>().SetCooldown(attack.Cooldown);
+                closest.GetComponent<BossSection>().AddPoint();
+                attack.Shoot(gameObject, firePoint.transform.position);
+            }
         }
     }
 

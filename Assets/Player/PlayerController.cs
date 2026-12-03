@@ -15,6 +15,7 @@ namespace PlayerSystem
         private bool stopHeld = false;
         private int launchStep = 0;
         private bool hadLastInput = false;
+        private float cooldown = 0f;
 
         // Variables needed initialized in Awake
         void Awake()
@@ -48,6 +49,11 @@ namespace PlayerSystem
             stopHeld = input.IsBrakeHeld;
 
             currentInputVector = currentInputVector.normalized;
+
+            if (cooldown > 0)
+            {
+                cooldown -= 1f * Time.deltaTime;
+            }
         }
 
         private void OnDisable()
@@ -159,6 +165,16 @@ namespace PlayerSystem
         {
             float speed = rb.linearVelocity.magnitude;
             if (speed > 0.1f) storedSpeed = speed;
+        }
+        
+        public float GetCooldown()
+        {
+            return cooldown;
+        }
+
+        public void SetCooldown(float cooldown)
+        {
+            this.cooldown = cooldown;
         }
     }
 }
