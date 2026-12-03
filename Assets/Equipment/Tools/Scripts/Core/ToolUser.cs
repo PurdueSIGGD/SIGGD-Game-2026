@@ -63,7 +63,6 @@ public class ToolUser : MonoBehaviour
 
         if (secondaryTool is ProjectileTool projectileTool)
         {
-            Debug.Log("arm rotate point exists: " + armRotatePoint == null);
             projectileTool.Equip(firePoint, armRotatePoint);
         }
         // else if (SecondaryTool is MeleeTool) // will need to be added eventually
