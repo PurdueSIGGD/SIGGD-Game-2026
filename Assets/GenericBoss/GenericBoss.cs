@@ -6,7 +6,7 @@ using Sirenix.OdinInspector;
 using System.Linq;
 using System.Collections.Generic;
 using Extensions.Singleton;
-
+using PlayerSystem;
 
 public class GenericBoss : Singleton<GenericBoss>, IDamageable
 {
@@ -111,10 +111,18 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
         AudioManager.PlayTrack(bossData.BossSoundTrack);
     }
 
-    private void FixedUpdate()
+    private async UniTask AttackAll(CancellationToken token)
     {
         // check all players positions every frame and call subsections to do attacks?
-
+        foreach (Player p in PlayerRegistry.Players)
+        {
+            if (p == null) continue;
+            var closest = sectionList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position)).FirstOrDefault();
+            var firePoint = closest.transform.Cast<Transform>().Select(t => t.gameObject).ToList().OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position)).FirstOrDefault();
+            BossAttack attack = CalculateRandomBossAttack();
+            if (attack == null) continue;
+            await attack.Shoot(gameObject, firePoint.transform.position).AttachExternalCancellation(token);
+        }
     }
 
     /// <summary>
@@ -125,10 +133,13 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     {
         while (IsAlive && !token.IsCancellationRequested)
         {
-            BossAttack attack = CalculateRandomBossAttack();
-            if (attack == null) return;
-            await attack.Shoot(gameObject).AttachExternalCancellation(token);
-            await UniTask.Delay(Mathf.FloorToInt(attack.Cooldown * 1000), cancellationToken: token);
+            //BossAttack attack = CalculateRandomBossAttack();
+            //if (attack == null) return;
+            //await attack.Shoot(gameObject, transform.position).AttachExternalCancellation(token);
+            await AttackAll(token).AttachExternalCancellation(token);
+            //await UniTask.Delay(Mathf.FloorToInt(attack.Cooldown * 1000), cancellationToken: token);
+            //Temporary 2000: until individual cooldowns
+            await UniTask.Delay(Mathf.FloorToInt(2000), cancellationToken: token);
         }
     }
 

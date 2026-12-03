@@ -14,20 +14,21 @@ public class BossAttackRobotSpawn : BossAttack
     [field: SerializeField] private float AngleOffset {get; set;} = 0f;
     [field: SerializeField] private float HOffset {get; set;} = 0f;
     [field: SerializeField] private GameObject robotPrefab;
-    override public async UniTask Shoot(GameObject bossObject)
+    [field: SerializeField] private float dashTime {get; set;} = 0f; 
+    override public async UniTask Shoot(GameObject bossObject, Vector3 position)
     {
         AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_SpawnRobot);
 
         GameObject gameObject = new GameObject();
-        gameObject.transform.position = new Vector3(Origin[0], Origin[1], 0);
+        gameObject.transform.position = new Vector3(position.x, position.y, 0);
         float newAngle = InitAngle * (float) Math.PI / 180;
         for (int i = 0; i < ProjectileCount; i++)
         {
-            Vector2 angle = new Vector2((float) Math.Sin(newAngle), (float) Math.Cos(newAngle));
+            Vector2 angle = new Vector2((float) Math.Cos(newAngle), (float) Math.Sin(newAngle));
             GameObject robot = Instantiate(robotPrefab);
-            robot.GetComponent<Robot>().InitRobot(Pso, gameObject.transform, angle, 3);
+            robot.GetComponent<Robot>().InitRobot(Pso, gameObject.transform, angle, dashTime);
             newAngle = newAngle + AngleOffset * (float) Math.PI / 180;
-            gameObject.transform.position = new Vector3(gameObject.transform.position.x + HOffset, Origin[1], 0);
+            gameObject.transform.position = new Vector3(gameObject.transform.position.x + HOffset, position.y, 0);
             await UniTask.Delay(Delay);
         }
         Destroy(gameObject);
