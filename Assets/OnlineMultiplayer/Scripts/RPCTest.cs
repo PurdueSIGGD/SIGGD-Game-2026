@@ -26,9 +26,15 @@ public class RPCTest : MonoBehaviour
 
     void Update()
     {
-        if (NetworkManager.Singleton.IsClient && Input.GetKeyDown(KeyCode.P)) 
-        {
-            // Client -> Server because PingRpc sends to Server
+        if (Input.GetKeyDown(KeyCode.P))
+        {   
+            Debug.Log("Attempting to press P");
+            if (NetworkManager.Singleton.IsClient) 
+            {
+                // Client -> Server because PingRpc sends to Server
+                Debug.Log("Attempting to send proper ping");
+                PingRpc(0);
+            }
             PingRpc(0);
         }
     }
