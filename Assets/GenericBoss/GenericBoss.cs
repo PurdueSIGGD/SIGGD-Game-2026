@@ -25,10 +25,10 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     [ShowInInspector, ReadOnly] public bool IsAlive { get; private set; } = true;
 
     [SerializeField] private int bossSectionsCount;
-    [SerializeField] private GameObject bossSectionPrefab;
+    [SerializeField] private BossSection bossSectionPrefab;
     [SerializeField] private float xOffset;
     [SerializeField] private float yOffset;
-    [SerializeField] private List<GameObject> sectionList = new();
+    [SerializeField] private List<BossSection> sectionList = new();
     private Vector2 sectionSize; // stored at x, y
     [SerializeField] private int maxAttacksPerSection; // Only Valid 0-(num of fire points per section) (don't choose 0; boss won't attack)
 
@@ -121,8 +121,8 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     }
 
     /// <summary>
-    /// Continuously picks a random attack, waits for it to finish firing, then waits
-    /// that attack's cooldown before the next one. Stops when the boss dies or is destroyed.
+    /// Continuously loops through each player, finds a fire point that can attack them, 
+    /// picks a random attack, and sets the cooldown for the section and player. Stops when the boss dies or is destroyed.
     /// </summary>
     private void AttackLoop()
     {
@@ -130,10 +130,24 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
         {
             foreach (Player p in PlayerRegistry.Players)
             {
+                // Does not attack a player that does not exist or is on cooldown
                 if (p == null) continue;
                 if (p.Controller.GetCooldown() > 0) continue;
-                var closest = sectionList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position)).FirstOrDefault();
-                if (closest.GetComponent<BossSection>().GetPointsInUse() >= maxAttacksPerSection) continue;
+                
+                // Creates a list of boss sections based on how close they are from the player and finds the closest on with fire points available
+                var sections = sectionList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
+                BossSection closest = null;
+                for (int i = 0; i < sections.Count(); i++)
+                {
+                    if (sections.ElementAt(i).GetPointsInUse() < maxAttacksPerSection)
+                    {
+                        closest = sections.ElementAt(i);
+                        break;
+                    }
+                }
+                if (closest == null) continue;
+
+                // Finds the closest fire point to the player on the boss section
                 var firePoints = closest.transform.Cast<Transform>().Select(t => t.gameObject).ToList().OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
                 GameObject firePoint = null;
                 for (int i = 0; i < firePoints.Count(); i++)
@@ -143,11 +157,12 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
                         break;
                     }
                 }
+
                 BossAttack attack = CalculateRandomBossAttack();
                 if (attack == null) continue;
                 p.Controller.SetCooldown(playerCooldown);
                 firePoint.GetComponent<BossFirePoint>().SetCooldown(attack.Cooldown);
-                closest.GetComponent<BossSection>().AddPoint();
+                closest.AddPoint();
                 attack.Shoot(gameObject, firePoint.transform.position);
             }
         }
@@ -158,7 +173,7 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
         throw new System.NotImplementedException();
     }
 
-    private void SpawnBoss(GameObject bossSectionPrefab, int segmentCount, float xOffset, float yOffset)
+    private void SpawnBoss(BossSection bossSectionPrefab, int segmentCount, float xOffset, float yOffset)
     {
         sectionList.Clear();
 
@@ -172,7 +187,7 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
             sectionPosition.x += sectionSize.x;
 
             // make section as a child of the boss object for easy accessing later
-            GameObject section = Instantiate(bossSectionPrefab, transform);
+            BossSection section = Instantiate(bossSectionPrefab, transform);
             section.transform.SetPositionAndRotation(sectionPosition, Quaternion.identity);
 
             sectionList.Add(section);
