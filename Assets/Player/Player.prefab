@@ -319,7 +319,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 6119088f7668fa141870c6fb0b1e5960, type: 2}
   layersToIgnore:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 1280
 --- !u!61 &891077233689310710
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -457,12 +457,6 @@ MonoBehaviour:
   Weapon: {fileID: 11400000, guid: ee76a40422a9b784d9b2d515118fc4bf, type: 2}
   FirePoint: {fileID: 0}
   armRotatePoint: {fileID: 7680011871215750500}
-  enemyLayerMasks:
-    serializedVersion: 2
-    m_Bits: 3072
-  ignoreLayerMasks:
-    serializedVersion: 2
-    m_Bits: 512
   curWeaponVisual: {fileID: 0}
   PlayerBody: {fileID: 3380938587474817520}
   CurrentAmmo: 0
@@ -479,7 +473,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200c2a7a0b40c83cda0bb59c24ff1fd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolUser
-  SecondaryTool: {fileID: 3408908975871159361}
+  armRotatePoint: {fileID: 0}
+  firePoint: {fileID: 0}
+  SecondaryToolObject: {fileID: 0}
 --- !u!114 &3408908975871159361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,6 +489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombThrower
   data: {fileID: 11400000, guid: d9ff9d73dc74160e2a7c9bfa8ccef1f7, type: 2}
-  projectileData: {fileID: 11400000, guid: 61d651fffadc545bf9799e243e57915e, type: 2}
-  firePoint: {fileID: 6234340524598417515}
-  armRotatePoint: {fileID: 7680011871215750500}
+  nextUseTime: 0
+  ProjectileData: {fileID: 0}
+  FirePoint: {fileID: 0}
+  ArmRotatePoint: {fileID: 0}
