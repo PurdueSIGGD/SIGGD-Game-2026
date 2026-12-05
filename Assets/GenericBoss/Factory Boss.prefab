@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5144854010775094953}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -53,7 +53,7 @@ MonoBehaviour:
       m_Calls: []
   CurrentPhase: 0
   bossSectionsCount: 6
-  bossSectionPrefab: {fileID: 3022634222693466703, guid: 86ca9f1abdaff5045b77b4e21f4b8b7a, type: 3}
+  bossSectionPrefab: {fileID: 6774215053898196743, guid: 86ca9f1abdaff5045b77b4e21f4b8b7a, type: 3}
   xOffset: 0
   yOffset: 0
   sectionList: []
