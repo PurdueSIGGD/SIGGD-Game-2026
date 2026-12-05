@@ -79,8 +79,33 @@ public class ProjectileManager : Singleton<ProjectileManager>
     /// <param name="layerToIgnore"> The layers the projectile passes through </param>
     public void ShootProjectileTowardsDirection(ProjectileScriptableObject projectileScriptableObject, Transform firePoint, Vector2 direction, LayerMask layerToHit, LayerMask layerToIgnore) // this could not work i dunno testing will come later
     {
+        Debug.Log("Sending improper ping");
+        PingRpc(0);
+        if (NetworkManager.Singleton.IsClient) 
+        {
+            // Client -> Server because PingRpc sends to Server
+            Debug.Log("Attempting to send proper ping");
+            PingRpc(0);
+        }
+        
         ShootProjectile(projectileScriptableObject, firePoint, direction, layerToHit, layerToIgnore);
     }
+
+    [Rpc(SendTo.Server)]
+    public void PingRpc(int pingCount)
+    {
+        // Server -> Clients because PongRpc sends to NotServer
+        // Note: This will send to all clients.
+        // Sending to the specific client that requested the pong will be discussed in the next section.
+        PongRpc(pingCount, "PONG!");
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void PongRpc(int pingCount, string message)
+    {
+        Debug.Log($"Received pong from server for ping {pingCount} and message {message}");
+    }
+
 
     /// <summary>
     /// Shoots the projectile towards a target point
