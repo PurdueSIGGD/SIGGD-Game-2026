@@ -8,11 +8,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MasterScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
-    path: Assets/Shop/SceneManager/TestScenes/goodbye.unity
-    guid: 2ed928cce3165954996ff9ae8f2014ec
-  - enabled: 1
-    path: Assets/Shop/SceneManager/TestScenes/hello.unity
-    guid: 3bf6000bf2111dd49bed1c8e08d97df7
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
