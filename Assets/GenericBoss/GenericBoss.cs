@@ -29,6 +29,7 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     [SerializeField] private float xOffset;
     [SerializeField] private float yOffset;
     [SerializeField] private List<BossSection> sectionList = new();
+    [SerializeField] private List<BossFirePoint> firePointList = new();
     private Vector2 sectionSize; // stored at x, y
     [SerializeField] private int maxAttacksPerSection; // Only Valid 0-(num of fire points per section) (don't choose 0; boss won't attack)
 
@@ -133,36 +134,24 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
                 // Does not attack a player that does not exist or is on cooldown
                 if (p == null) continue;
                 if (p.Controller.GetCooldown() > 0) continue;
-                
-                // Creates a list of boss sections based on how close they are from the player and finds the closest on with fire points available
-                var sections = sectionList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
-                BossSection closest = null;
-                for (int i = 0; i < sections.Count(); i++)
-                {
-                    if (sections.ElementAt(i).GetPointsInUse() < maxAttacksPerSection)
-                    {
-                        closest = sections.ElementAt(i);
-                        break;
-                    }
-                }
-                if (closest == null) continue;
 
                 // Finds the closest fire point to the player on the boss section
-                var firePoints = closest.transform.Cast<Transform>().Select(t => t.gameObject).ToList().OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
-                GameObject firePoint = null;
+                var firePoints = firePointList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
+                BossFirePoint firePoint = null;
                 for (int i = 0; i < firePoints.Count(); i++)
                 {
-                    if (firePoints.ElementAt(i).GetComponent<BossFirePoint>().GetCooldown() <= 0) {
+                    if (firePoints.ElementAt(i).GetCooldown() <= 0 && firePoints.ElementAt(i).GetBossSection().GetPointsInUse() < maxAttacksPerSection) {
                         firePoint = firePoints.ElementAt(i);
                         break;
                     }
                 }
+                if (firePoint == null) continue;
 
                 BossAttack attack = CalculateRandomBossAttack();
                 if (attack == null) continue;
                 p.Controller.SetCooldown(playerCooldown);
-                firePoint.GetComponent<BossFirePoint>().SetCooldown(attack.Cooldown);
-                closest.AddPoint();
+                firePoint.SetCooldown(attack.Cooldown);
+                firePoint.GetBossSection().AddPoint();
                 attack.Shoot(gameObject, firePoint.transform.position);
             }
         }
@@ -191,6 +180,11 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
             section.transform.SetPositionAndRotation(sectionPosition, Quaternion.identity);
 
             sectionList.Add(section);
+
+            foreach(Transform child in section.transform)
+            {
+                firePointList.Add(child.gameObject.GetComponent<BossFirePoint>());
+            }
         }
     }
 }
