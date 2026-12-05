@@ -29,5 +29,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8192
   BulletLayer: 13
-  HasSpline: 1
-  SplineContainer: {fileID: 3378207656104747078, guid: 1136ebd8463d2924d8163fc4345bd7fc, type: 3}
+  HasSpline: 0
+  SplineContainer: {fileID: 0}
