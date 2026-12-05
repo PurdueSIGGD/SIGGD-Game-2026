@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace PlayerSystem
@@ -17,11 +18,34 @@ namespace PlayerSystem
         private PlayerController playerController;
         private float invincibilityTimer = 0f;
 
+        private Action debugKillPlayer;
+
         void Awake()
         {
             playerDeath = GetComponent<PlayerDeath>();
             playerController = GetComponent<PlayerController>();
             CurrentHealth = MaxHealth;
+        }
+
+        void OnEnable()
+        {
+            if (DebugSettings.Instance.EnableDebugInputs)
+            {
+                debugKillPlayer = () =>
+                {
+                    Debug.Log("Debug: Killing player");
+                    TakeDamage(new DamageContext(CurrentHealth, gameObject, gameObject));
+                };
+                DebugSettings.Instance.OnKillPlayer += debugKillPlayer;
+            }
+        }
+
+        void OnDisable()
+        {
+            if (DebugSettings.Instance.EnableDebugInputs)
+            {
+                DebugSettings.Instance.OnKillPlayer -= debugKillPlayer;
+            }
         }
 
         void Update()
