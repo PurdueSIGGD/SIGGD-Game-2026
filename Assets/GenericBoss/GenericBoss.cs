@@ -3,9 +3,12 @@ using UnityEngine;
 using UnityEngine.Events;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
+using System.Linq;
+using System.Collections.Generic;
+using Extensions.Singleton;
+using PlayerSystem;
 
-
-public class GenericBoss : MonoBehaviour, IDamageable
+public class GenericBoss : Singleton<GenericBoss>, IDamageable
 {
     [SerializeField] private BossData bossData;
     public UnityEvent<DamageContext> OnBossTakeDamage;
@@ -21,14 +24,24 @@ public class GenericBoss : MonoBehaviour, IDamageable
     [ShowInInspector, ReadOnly] public float MaxHealth { get; private set; }
     [ShowInInspector, ReadOnly] public bool IsAlive { get; private set; } = true;
 
+    [SerializeField] private int bossSectionsCount;
+    [SerializeField] private BossSection bossSectionPrefab;
+    [SerializeField] private float xOffset;
+    [SerializeField] private float yOffset;
+    [SerializeField] private List<BossSection> sectionList = new();
+    private Vector2 sectionSize; // stored at x, y
+    [SerializeField] private int maxAttacksPerSection; // Only Valid 0-(num of fire points per section) (don't choose 0; boss won't attack)
+
+    [SerializeField] private float playerCooldown;
+
     /// <summary>
     /// Applies damage done to boss and updates related parts (i.e. health, phase, death)
     /// </summary>
     /// <param name="context">Information about the damage done (i.e. damage amount, attacker, victim)</param>
     public void TakeDamage(DamageContext context)
     {
-        // TODO: check who dealt damage and if they're elegible to deal damage
-        
+        // in case you think damage is broken because its not updating live in the inspector. click on something else then click back on boss to see the update
+
         CurrentHealth -= context.DamageAmount;
         OnBossTakeDamage?.Invoke(context);
 
@@ -89,34 +102,96 @@ public class GenericBoss : MonoBehaviour, IDamageable
             });
         }
     }
+
     void Start()
     {
+        SpawnBoss(bossSectionPrefab, bossSectionsCount, xOffset, yOffset);
+        
         Debug.Assert(bossData.PhaseHealthBoundaries.Length > 0, "Missing Full Health Phase");
         MaxHealth = bossData.PhaseHealthBoundaries[0];
         CurrentHealth = MaxHealth;
-        AttackLoop(this.GetCancellationTokenOnDestroy()).Forget();
+        //AttackLoop(this.GetCancellationTokenOnDestroy()).Forget();
 
         AudioManager.PlayTrack(bossData.BossSoundTrack);
     }
 
-    /// <summary>
-    /// Continuously picks a random attack, waits for it to finish firing, then waits
-    /// that attack's cooldown before the next one. Stops when the boss dies or is destroyed.
-    /// </summary>
-    private async UniTaskVoid AttackLoop(CancellationToken token)
+    private void Update()
     {
-        while (IsAlive && !token.IsCancellationRequested)
+        AttackLoop();
+    }
+
+    /// <summary>
+    /// Continuously loops through each player, finds a fire point that can attack them, 
+    /// picks a random attack, and sets the cooldown for the section and player. Stops when the boss dies or is destroyed.
+    /// </summary>
+    private void AttackLoop()
+    {
+        if (IsAlive)
         {
-            BossAttack attack = CalculateRandomBossAttack();
-            if (attack == null) return;
-            await attack.Shoot(gameObject).AttachExternalCancellation(token);
-            await UniTask.Delay(Mathf.FloorToInt(attack.Cooldown * 1000), cancellationToken: token);
+            foreach (Player p in PlayerRegistry.Players)
+            {
+                // Does not attack a player that does not exist or is on cooldown
+                if (p == null) continue;
+                if (p.Controller.GetCooldown() > 0) continue;
+                
+                // Creates a list of boss sections based on how close they are from the player and finds the closest on with fire points available
+                var sections = sectionList.OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
+                BossSection closest = null;
+                for (int i = 0; i < sections.Count(); i++)
+                {
+                    if (sections.ElementAt(i).GetPointsInUse() < maxAttacksPerSection)
+                    {
+                        closest = sections.ElementAt(i);
+                        break;
+                    }
+                }
+                if (closest == null) continue;
+
+                // Finds the closest fire point to the player on the boss section
+                var firePoints = closest.transform.Cast<Transform>().Select(t => t.gameObject).ToList().OrderBy(obj => Vector3.Distance(p.transform.position, obj.transform.position));
+                GameObject firePoint = null;
+                for (int i = 0; i < firePoints.Count(); i++)
+                {
+                    if (firePoints.ElementAt(i).GetComponent<BossFirePoint>().GetCooldown() <= 0) {
+                        firePoint = firePoints.ElementAt(i);
+                        break;
+                    }
+                }
+
+                BossAttack attack = CalculateRandomBossAttack();
+                if (attack == null) continue;
+                p.Controller.SetCooldown(playerCooldown);
+                firePoint.GetComponent<BossFirePoint>().SetCooldown(attack.Cooldown);
+                closest.AddPoint();
+                attack.Shoot(gameObject, firePoint.transform.position);
+            }
         }
     }
 
     public void ResetHealth()
     {
         throw new System.NotImplementedException();
+    }
+
+    private void SpawnBoss(BossSection bossSectionPrefab, int segmentCount, float xOffset, float yOffset)
+    {
+        sectionList.Clear();
+
+        SpriteRenderer sectionSR = bossSectionPrefab.GetComponent<SpriteRenderer>();
+        sectionSize = sectionSR.bounds.size;
+
+        // put all pieces of boss into scene together
+        Vector3 sectionPosition = new Vector3(((-(sectionSize.x * segmentCount) / 2) - (sectionSize.x / 2)) + xOffset, -sectionSize.y + yOffset, 0);
+        for (int i = 0; i < segmentCount; i++)
+        {
+            sectionPosition.x += sectionSize.x;
+
+            // make section as a child of the boss object for easy accessing later
+            BossSection section = Instantiate(bossSectionPrefab, transform);
+            section.transform.SetPositionAndRotation(sectionPosition, Quaternion.identity);
+
+            sectionList.Add(section);
+        }
     }
 }
 
