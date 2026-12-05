@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Scriptable object for debug settings during development. Edit settings using the
@@ -28,6 +30,8 @@ public class DebugSettings : ScriptableObject
     public const bool IsEditor = false;
 #endif
 
+    #region Settings
+
     [SerializeField, Tooltip("Enables or disables all debug settings.")]
     private bool enableDebugMode;
     public bool EnableDebugMode => (enableDebugMode && IsEditor);
@@ -42,4 +46,56 @@ public class DebugSettings : ScriptableObject
     public bool EnablePlayerInvincibility => (enablePlayerInvincibility && EnableDebugMode);
     public bool DisablePlayerDeath => (disablePlayerDeath && EnableDebugMode);
 
+    #endregion
+
+
+    #region Inputs
+    [Header("Input Debug Settings")]
+
+    [SerializeField] private InputActionAsset inputActions;
+    [SerializeField, Tooltip("Enables or disables debug input actions.")]
+    private bool enableDebugInputs;
+    public bool EnableDebugInputs => (enableDebugInputs && EnableDebugMode);
+
+    private InputActionMap debugMap;
+
+    private InputAction killPlayerAction;
+
+    public event Action OnKillPlayer;
+
+#if UNITY_EDITOR
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void InitializeInput()
+    {
+        if (Instance != null)
+        {
+            Instance.EnableInputs();
+        }
+    }
+#endif
+
+    private void EnableInputs()
+    {
+        if (!enableDebugInputs)
+        {
+            return;
+        }
+
+        debugMap = inputActions.FindActionMap("Debug", true);
+
+        killPlayerAction = debugMap.FindAction("Kill Player", true);
+
+        killPlayerAction.performed += OnKillPlayerPerformed;
+
+        debugMap.Enable();
+    }
+
+    private void OnDisable()
+    {
+        killPlayerAction.performed -= OnKillPlayerPerformed;
+    }
+
+    private void OnKillPlayerPerformed(InputAction.CallbackContext context) => OnKillPlayer?.Invoke();
+
+#endregion
 }

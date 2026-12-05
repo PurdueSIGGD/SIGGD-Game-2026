@@ -127,6 +127,8 @@ namespace PlayerSystem
             // Game over UI?
             // Restart the current boss
             // Reset all players (maybe the PlayerRegistry handles this?)
+            Debug.Log("Player died. Restarting the level...");
+            GameSceneManager.Instance.RestartScene();
             ResetGhost();
         }
 

@@ -49,6 +49,12 @@ public class GameSceneManager : SerializedMonoBehaviour
         }
     }
 
-    
-    
+    /// <summary>
+    /// Restarts the current scene
+    /// </summary>
+    public void RestartScene()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
 }
