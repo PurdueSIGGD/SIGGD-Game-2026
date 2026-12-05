@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerData
   moveSpeed: 8
   mass: 1
-  acceleration: 40
+  acceleration: 60
   deceleration: 20
-  maxVelocity: 30
+  softVelocity: 90
+  maxVelocity: 80
   impulse: 10
   maxHealth: 3
   reviveHealth: 1
