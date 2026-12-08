@@ -16,8 +16,8 @@ MonoBehaviour:
   mass: 1
   acceleration: 60
   deceleration: 20
-  softVelocity: 90
-  maxVelocity: 80
+  softVelocity: 40
+  maxVelocity: 110
   impulse: 10
   maxHealth: 3
   reviveHealth: 1
