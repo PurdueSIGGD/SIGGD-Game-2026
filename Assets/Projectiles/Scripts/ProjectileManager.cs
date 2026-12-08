@@ -94,14 +94,14 @@ public class ProjectileManager : NetworkSingleton<ProjectileManager>
     }
 
     // RPC TESTING
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     public void PlayerWantsToShootRpc()
     {
         Debug.Log("sending RPC request");
         RequestServerToShootRpc();
     }
 
-    [Rpc(SendTo.NotServer)]
+    [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Everyone)]
     public void RequestServerToShootRpc()
     {
         Debug.Log("SERVER KNOWS CLIENT WANTS TO SHOOT");
