@@ -8,6 +8,8 @@ using FMODUnity;
 public class Bullet : MonoBehaviour
 {
     public static UnityEvent<Bullet, GameObject> OnBulletHit;
+    [SerializeField] float offScreenBufferX = 50f;
+    [SerializeField] float offScreenBufferY = 50f;
     private bool isExplosive;
     private bool hasSpline;
     private int damage;
@@ -205,8 +207,8 @@ public class Bullet : MonoBehaviour
     private bool CheckIfOffScreen()
     {
         Vector2 screenPosition = mainCamera.WorldToScreenPoint(transform.position);
-        return (screenPosition.x < 0 || screenPosition.x > mainCamera.pixelWidth || 
-        screenPosition.y < 0 || screenPosition.y > mainCamera.pixelHeight);
+        return (screenPosition.x < -offScreenBufferX || screenPosition.x > mainCamera.pixelWidth + offScreenBufferX || 
+        screenPosition.y < -offScreenBufferY || screenPosition.y > mainCamera.pixelHeight + offScreenBufferY);
     }
 
     public bool GetIsExplosive() { return isExplosive; }
