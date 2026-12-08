@@ -53,9 +53,10 @@ MonoBehaviour:
       m_Calls: []
   CurrentPhase: 0
   bossSectionsCount: 6
-  bossSectionPrefab: {fileID: 6774215053898196743, guid: 86ca9f1abdaff5045b77b4e21f4b8b7a, type: 3}
+  bossSectionPrefab: {fileID: 6774215053898196743, guid: 86ac42c6b5a187e4e99d396f93f0cf40, type: 3}
   xOffset: 0
   yOffset: 0
   sectionList: []
+  firePointList: []
   maxAttacksPerSection: 2
   playerCooldown: 3
