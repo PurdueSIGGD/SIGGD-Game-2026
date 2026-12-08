@@ -2012,7 +2012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 128217606333810689, guid: 3158273e169a76f4b8457f4c31bc4af6, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1372206200595927512, guid: 3158273e169a76f4b8457f4c31bc4af6, type: 3}
       propertyPath: m_InScenePlaced
