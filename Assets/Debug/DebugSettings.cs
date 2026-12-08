@@ -19,7 +19,7 @@ public class DebugSettings : ScriptableObject
             {
                 _instance = Resources.Load<DebugSettings>("Debug Settings");
             }
-                
+
             return _instance;
         }
     }
@@ -37,7 +37,7 @@ public class DebugSettings : ScriptableObject
     public bool EnableDebugMode => (enableDebugMode && IsEditor);
 
     [Header("Player Debug Settings")]
-    
+
     [SerializeField, Tooltip("Player will not take damage when this is enabled.")]
     private bool enablePlayerInvincibility;
     [SerializeField, Tooltip("Player will not die, but can still be damaged, when this is enabled.")]
@@ -76,14 +76,13 @@ public class DebugSettings : ScriptableObject
 
     private void EnableInputs()
     {
-        if (!enableDebugInputs)
+        if (!EnableDebugInputs)
         {
             return;
         }
-
         debugMap = inputActions.FindActionMap("Debug", true);
 
-        killPlayerAction = debugMap.FindAction("Kill Player", true);
+        killPlayerAction = debugMap.FindAction("KillPlayer", true);
 
         killPlayerAction.performed += OnKillPlayerPerformed;
 
@@ -92,10 +91,17 @@ public class DebugSettings : ScriptableObject
 
     private void OnDisable()
     {
-        killPlayerAction.performed -= OnKillPlayerPerformed;
+        if (killPlayerAction != null)
+        {
+            killPlayerAction.performed -= OnKillPlayerPerformed;
+        }
+
+        debugMap.Disable();
     }
 
-    private void OnKillPlayerPerformed(InputAction.CallbackContext context) => OnKillPlayer?.Invoke();
+    private void OnKillPlayerPerformed(InputAction.CallbackContext context) {
+        OnKillPlayer?.Invoke();
+    } 
 
 #endregion
 }

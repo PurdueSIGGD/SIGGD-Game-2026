@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebugSettings
   enableDebugMode: 1
   enablePlayerInvincibility: 0
-  disablePlayerDeath: 1
+  disablePlayerDeath: 0
+  inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  enableDebugInputs: 1
