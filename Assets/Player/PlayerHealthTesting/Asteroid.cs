@@ -1,13 +1,19 @@
 using PlayerSystem;
 using UnityEngine;
+using Sirenix.OdinInspector;
 
-public class Asteroid : MonoBehaviour
+public class Asteroid : MonoBehaviour, IDamageable
 {
     // FOR TESTING PURPOSES ONLY
     [SerializeField] private float speed = 2f;
 
     private Rigidbody2D rb;
     private Vector2 startPos;
+
+    [ShowInInspector, ReadOnly] public float CurrentHealth { get; private set; }
+    [ShowInInspector, ReadOnly] public float MaxHealth { get; private set; }
+    [ShowInInspector, ReadOnly] public bool IsAlive { get; private set; } = true;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -17,14 +23,19 @@ public class Asteroid : MonoBehaviour
     {
         startPos = rb.position;
         rb.linearVelocity = Random.insideUnitCircle.normalized * speed;
+
+        MaxHealth = 1; // i hate it here
+        CurrentHealth = MaxHealth;
     }
 
     void FixedUpdate()
     {
+        /*
         if ((startPos - rb.position).magnitude > 20f)
         {
             Destroy(gameObject);
         }
+        */
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -40,5 +51,21 @@ public class Asteroid : MonoBehaviour
             
         }
         Destroy(gameObject);
+    }
+
+    public void TakeDamage(DamageContext context)
+    {
+        CurrentHealth -= context.DamageAmount;
+
+        if (CurrentHealth < 0)
+        {
+            IsAlive = false;
+            Destroy(gameObject);
+        }
+    }
+
+    public void ResetHealth()
+    {
+        CurrentHealth = MaxHealth;
     }
 }
