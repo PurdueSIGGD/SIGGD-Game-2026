@@ -13,7 +13,7 @@ public class Laser : MonoBehaviour
     private float lifetime = 0.0f;
     private bool init = false;
 
-    public void InitLaser(float length, float angle, Vector2 origin, float damage, float lifetime)
+    public void InitLaser(float length, float angle, Vector3 origin, float damage, float lifetime)
     {
         transform.position = new Vector3(origin.x + length * 0.5f * Mathf.Cos(angle * Mathf.PI/180f), origin.y + length * 0.5f * Mathf.Sin(angle * Mathf.PI/180f), 0);
         transform.rotation = Quaternion.Euler(0, 0, angle);

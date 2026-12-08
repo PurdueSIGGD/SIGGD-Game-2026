@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Projectiles/Bullets/Splines/Vertical Straight Line.prefab.meta
 guid: fd283cc7bc7247e4397cf75739651129
+========
+guid: 86ca9f1abdaff5045b77b4e21f4b8b7a
+>>>>>>>> main:Assets/GenericBoss/Boss Body.prefab.meta
 PrefabImporter:
   externalObjects: {}
   userData: 

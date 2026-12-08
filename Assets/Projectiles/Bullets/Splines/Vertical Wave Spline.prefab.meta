@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Projectiles/Bullets/Splines/Vertical Wave Spline.prefab.meta
 guid: de564a5d7587a4a46917386e16285cae
+========
+guid: 68b72749436e024478dfd3cdfce553e0
+>>>>>>>> main:Assets/GenericBoss/Factory Boss.prefab.meta
 PrefabImporter:
   externalObjects: {}
   userData: 
