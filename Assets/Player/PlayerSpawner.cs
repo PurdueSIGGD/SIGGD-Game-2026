@@ -22,7 +22,7 @@ namespace PlayerSystem
         {
             MakeAvailablePositions();
 
-            Debug.Log("Spawning player...");
+            SpawnPlayer(Character.Scope);
             SpawnPlayer(Character.Scope);
         }
 

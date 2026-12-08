@@ -895,9 +895,19 @@
             "id": "0f539665-0afd-42d9-8cf9-549f3807ab7e",
             "actions": [
                 {
-                    "name": "KillPlayer",
+                    "name": "KillPlayer1",
                     "type": "Button",
                     "id": "3baf86d8-1830-4f90-bb01-d79b59beb5a5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "KillPlayer2",
+                    "type": "Button",
+                    "id": "b1b189db-cfb3-43ec-a3e4-2e311d8b699f",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -913,7 +923,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "KillPlayer",
+                    "action": "KillPlayer1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8abcc1bd-48d1-4a23-95f8-af637c50939f",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "KillPlayer2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

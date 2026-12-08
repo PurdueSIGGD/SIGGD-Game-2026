@@ -18,7 +18,8 @@ namespace PlayerSystem
         private PlayerController playerController;
         private float invincibilityTimer = 0f;
 
-        private Action debugKillPlayer;
+        private Action debugKillPlayer1;
+        private Action debugKillPlayer2;
 
         void Awake()
         {
@@ -31,12 +32,22 @@ namespace PlayerSystem
         {
             if (DebugSettings.Instance.EnableDebugInputs)
             {
-                debugKillPlayer = () =>
+                debugKillPlayer1 = () =>
                 {
-                    Debug.Log("Debug: Killing player");
-                    TakeDamage(new DamageContext(CurrentHealth, gameObject, gameObject));
+                    if (gameObject.GetComponent<Player>().PlayerIndex == 0)
+                    {
+                        KillPlayer();
+                    }
                 };
-                DebugSettings.Instance.OnKillPlayer += debugKillPlayer;
+                debugKillPlayer2 = () =>
+                {
+                    if (gameObject.GetComponent<Player>().PlayerIndex == 1)
+                    {
+                        KillPlayer();
+                    }
+                };
+                DebugSettings.Instance.OnKillPlayer1 += debugKillPlayer1;
+                DebugSettings.Instance.OnKillPlayer2 += debugKillPlayer2;
             }
         }
 
@@ -44,7 +55,8 @@ namespace PlayerSystem
         {
             if (DebugSettings.Instance.EnableDebugInputs)
             {
-                DebugSettings.Instance.OnKillPlayer -= debugKillPlayer;
+                DebugSettings.Instance.OnKillPlayer1 -= debugKillPlayer1;
+                DebugSettings.Instance.OnKillPlayer2 -= debugKillPlayer2;
             }
         }
 
@@ -101,6 +113,11 @@ namespace PlayerSystem
         public void ResetHealth()
         {
             CurrentHealth = MaxHealth;
+        }
+
+        private void KillPlayer()
+        {
+            TakeDamage(new DamageContext(MaxHealth, gameObject, gameObject));
         }
     }
 }

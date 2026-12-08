@@ -31,7 +31,10 @@ public class PlayerAiming : MonoBehaviour
     {
         if (!CanLook) return;
 
-        RotatePlayerArm(input.GetAimDirection(transform.position, playerCamera));
+        if (playerCamera != null)
+        {
+            RotatePlayerArm(input.GetAimDirection(transform.position, playerCamera));
+        }
     }
 
     private void RotatePlayerArm(Vector2 direction)

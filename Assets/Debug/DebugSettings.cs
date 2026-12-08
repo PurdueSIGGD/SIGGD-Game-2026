@@ -59,9 +59,11 @@ public class DebugSettings : ScriptableObject
 
     private InputActionMap debugMap;
 
-    private InputAction killPlayerAction;
+    private InputAction killPlayer1Action;
+    private InputAction killPlayer2Action;
 
-    public event Action OnKillPlayer;
+    public event Action OnKillPlayer1;
+    public event Action OnKillPlayer2;
 
 #if UNITY_EDITOR
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -82,26 +84,31 @@ public class DebugSettings : ScriptableObject
         }
         debugMap = inputActions.FindActionMap("Debug", true);
 
-        killPlayerAction = debugMap.FindAction("KillPlayer", true);
+        killPlayer1Action = debugMap.FindAction("KillPlayer1", true);
+        killPlayer2Action = debugMap.FindAction("KillPlayer2", true);
 
-        killPlayerAction.performed += OnKillPlayerPerformed;
+        killPlayer1Action.performed += OnKillPlayer1Performed;
+        killPlayer2Action.performed += OnKillPlayer2Performed;
 
         debugMap.Enable();
     }
 
     private void OnDisable()
     {
-        if (killPlayerAction != null)
+        if (killPlayer1Action != null)
         {
-            killPlayerAction.performed -= OnKillPlayerPerformed;
+            killPlayer1Action.performed -= OnKillPlayer1Performed;
         }
+        if (killPlayer2Action != null)
+        {
+            killPlayer2Action.performed -= OnKillPlayer2Performed;
+        }   
 
         debugMap.Disable();
     }
 
-    private void OnKillPlayerPerformed(InputAction.CallbackContext context) {
-        OnKillPlayer?.Invoke();
-    } 
+    private void OnKillPlayer1Performed(InputAction.CallbackContext context) => OnKillPlayer1?.Invoke();
+    private void OnKillPlayer2Performed(InputAction.CallbackContext context) => OnKillPlayer2?.Invoke();
 
 #endregion
 }
