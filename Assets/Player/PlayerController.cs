@@ -89,8 +89,8 @@ namespace PlayerSystem
                 Vector2 curDir = velocity.normalized;
                 if (velocity.sqrMagnitude > stats.SoftVelocity * stats.SoftVelocity) {
                     // Debug.Log(curDir);
-                    if (currentInputVector.x > 0 == curDir.x > 0) {currentInputVector.x = 0;}
-                    if (currentInputVector.y > 0 == curDir.y > 0) {currentInputVector.y = 0;}
+                    if (Mathf.Abs(curDir.x) > Mathf.Abs(curDir.y)) {currentInputVector.x = 0;}
+                    else {currentInputVector.y = 0;}
                 }
                 if (!hadLastInput && velocity.sqrMagnitude < 0.001f)
                 {
