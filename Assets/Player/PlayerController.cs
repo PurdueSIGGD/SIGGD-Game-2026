@@ -85,19 +85,18 @@ namespace PlayerSystem
 
             if (hasInput)
             {
-                bool allowThrust = true;
                 velocity = rb.linearVelocity;
-                if (velocity.sqrMagnitude > stats.SoftVelocity * stats.SoftVelocity)
+                Vector2 curDir = velocity.normalized;
+                if (velocity.sqrMagnitude > stats.SoftVelocity * stats.SoftVelocity) {
+                    // Debug.Log(curDir);
+                    if (currentInputVector.x > 0 == curDir.x > 0) {currentInputVector.x = 0;}
+                    if (currentInputVector.y > 0 == curDir.y > 0) {currentInputVector.y = 0;}
+                }
+                if (!hadLastInput && velocity.sqrMagnitude < 0.001f)
                 {
-                    allowThrust = false;
+                    rb.AddForce(currentInputVector * stats.Impulse, ForceMode2D.Impulse);
                 }
-                if (allowThrust) {
-                    if (!hadLastInput && velocity.sqrMagnitude < 0.001f)
-                    {
-                        rb.AddForce(currentInputVector * stats.Impulse, ForceMode2D.Impulse);
-                    }
-                    rb.AddForce(currentInputVector * stats.Acceleration, ForceMode2D.Force);
-                }
+                rb.AddForce(currentInputVector * stats.Acceleration, ForceMode2D.Force);
 
                 if (!hadLastInput)
                 {
