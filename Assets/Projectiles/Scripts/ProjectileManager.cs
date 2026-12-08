@@ -79,16 +79,32 @@ public class ProjectileManager : Singleton<ProjectileManager>
     /// <param name="layerToIgnore"> The layers the projectile passes through </param>
     public void ShootProjectileTowardsDirection(ProjectileScriptableObject projectileScriptableObject, Transform firePoint, Vector2 direction, LayerMask layerToHit, LayerMask layerToIgnore) // this could not work i dunno testing will come later
     {
-        Debug.Log("Sending improper ping");
-        PingRpc(0);
         if (NetworkManager.Singleton.IsClient) 
         {
             // Client -> Server because PingRpc sends to Server
-            Debug.Log("Attempting to send proper ping");
-            PingRpc(0);
+            Debug.Log("client attempting to shoot from client");
+            PlayerWantsToShootRpc();
+        }
+        else
+        {
+            Debug.Log("Is not client so cannot request to shoot");
         }
         
         ShootProjectile(projectileScriptableObject, firePoint, direction, layerToHit, layerToIgnore);
+    }
+
+    // RPC TESTING
+    [Rpc(SendTo.Server)]
+    public void PlayerWantsToShootRpc()
+    {
+        Debug.Log("sending RPC request");
+        RequestServerToShootRpc();
+    }
+
+    [Rpc(SendTo.NotServer)]
+    public void RequestServerToShootRpc()
+    {
+        Debug.Log("SERVER KNOWS CLIENT WANTS TO SHOOT");
     }
 
     [Rpc(SendTo.Server)]
