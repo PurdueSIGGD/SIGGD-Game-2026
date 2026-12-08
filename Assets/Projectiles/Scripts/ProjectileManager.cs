@@ -3,7 +3,7 @@ using UnityEngine.Pool;
 using Unity.Netcode;
 using Extensions.Singleton;
 
-public class ProjectileManager : Singleton<ProjectileManager>
+public class ProjectileManager : NetworkSingleton<ProjectileManager>
 {
     public ObjectPool<GameObject> ProjectilePool;
 
