@@ -3,6 +3,7 @@ using UnityEngine;
 public class BossFirePoint : MonoBehaviour
 {
     private float cooldown = 0f;
+    private BossSection section;
 
     void Update()
     {
@@ -11,7 +12,7 @@ public class BossFirePoint : MonoBehaviour
             cooldown -= 1f * Time.deltaTime;
             if (cooldown <= 0)
             {
-                GetComponentInParent<BossSection>().RemovePoint();
+                section.RemovePoint();
             }
         }
     }
@@ -24,5 +25,15 @@ public class BossFirePoint : MonoBehaviour
     public float GetCooldown()
     {
         return cooldown;
+    }
+
+    private void Start()
+    {
+        section = GetComponentInParent<BossSection>();
+    }
+
+    public BossSection GetBossSection()
+    {
+        return section;
     }
 }
