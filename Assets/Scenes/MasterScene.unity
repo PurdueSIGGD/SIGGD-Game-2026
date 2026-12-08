@@ -916,7 +916,7 @@ PrefabInstance:
     - target: {fileID: 2329026769454146804, guid: b98f1abfa783643768069936ce5cf459, type: 3}
       propertyPath: Weapon
       value: 
-      objectReference: {fileID: 11400000, guid: ee76a40422a9b784d9b2d515118fc4bf, type: 2}
+      objectReference: {fileID: 11400000, guid: e5b919fc6ed477442aca8498cb54e94c, type: 2}
     - target: {fileID: 3751317167543729741, guid: b98f1abfa783643768069936ce5cf459, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.22314
