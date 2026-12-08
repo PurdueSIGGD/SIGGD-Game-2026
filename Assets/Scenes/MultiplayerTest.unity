@@ -2010,6 +2010,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: ProjectileManager
       objectReference: {fileID: 0}
+    - target: {fileID: 128217606333810689, guid: 3158273e169a76f4b8457f4c31bc4af6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1372206200595927512, guid: 3158273e169a76f4b8457f4c31bc4af6, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1372206200595927512, guid: 3158273e169a76f4b8457f4c31bc4af6, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 4033882142
+      objectReference: {fileID: 0}
+    - target: {fileID: 1372206200595927512, guid: 3158273e169a76f4b8457f4c31bc4af6, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2555590223
+      objectReference: {fileID: 0}
     - target: {fileID: 4717497605459873201, guid: 3158273e169a76f4b8457f4c31bc4af6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0
