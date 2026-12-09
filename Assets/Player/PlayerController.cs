@@ -1,3 +1,4 @@
+using Mono.Cecil;
 using UnityEngine;
 
 namespace PlayerSystem
@@ -7,6 +8,7 @@ namespace PlayerSystem
     {
         [SerializeField] private PlayerData stats;
         [SerializeField] private Rigidbody2D rb;
+        [SerializeField] private float[] speedPhaseLimits = {0f, 5f};
         private PlayerHealth playerHealth;
         private PlayerInputHandler input;
         private Vector2 currentInputVector;
@@ -159,6 +161,19 @@ namespace PlayerSystem
         {
             float speed = rb.linearVelocity.magnitude;
             if (speed > 0.1f) storedSpeed = speed;
+        }
+
+        public int GetSpeedPhase(Vector2 velocity)
+        {
+            float speed = velocity.magnitude;
+            int phase = 0;
+
+            while (speed >= speedPhaseLimits[phase])
+            {
+                phase++;
+            }
+
+            return phase;
         }
     }
 }
