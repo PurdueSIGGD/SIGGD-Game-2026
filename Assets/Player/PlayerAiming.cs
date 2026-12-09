@@ -16,7 +16,11 @@ public class PlayerAiming : MonoBehaviour
     [SerializeField] private float spriteAngleOffset = 180f;
     //[SerializeField] private float rotateSmoothing = 1000f;
 
+    public Vector2 AimDirection { get; private set; } = Vector2.right;
+
     private PlayerInputHandler input;
+
+    [SerializeField] private Camera playerCamera;
 
     void Awake()
     {
@@ -27,15 +31,15 @@ public class PlayerAiming : MonoBehaviour
     {
         if (!CanLook) return;
 
-        RotatePlayerArm(input.GetAimDirection(transform.position));
+        RotatePlayerArm(input.GetAimDirection(transform.position, playerCamera));
     }
 
     private void RotatePlayerArm(Vector2 direction)
     {
         // Rotate in the parent's space so the arm stays correct while the body is flipped.
-        Vector3 localDir = transform.parent.InverseTransformDirection(direction);
+        AimDirection = transform.parent.InverseTransformDirection(direction);
 
-        float angle = Mathf.Atan2(localDir.y, localDir.x) * Mathf.Rad2Deg - 90f + spriteAngleOffset;
+        float angle = Mathf.Atan2(AimDirection.y, AimDirection.x) * Mathf.Rad2Deg + spriteAngleOffset;
         transform.localRotation = Quaternion.Euler(0f, 0f, angle);
     }
 }
