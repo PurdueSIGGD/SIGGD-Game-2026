@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveObject
   IconSprite: {fileID: 0}
   IconScale: {x: 1, y: 1}
+  Modifiers:
+  - Stat: 4
+    Type: 1
+    Amount: 0
