@@ -19,7 +19,7 @@ MonoBehaviour:
   softVelocity: 40
   maxVelocity: 110
   impulse: 10
-  maxHealth: 3
+  maxHealth: 5
   reviveHealth: 1
   iframeDuration: 1
   damageSpeedDecrease: 2
