@@ -21,6 +21,9 @@ namespace PlayerSystem
         void Start()
         {
             MakeAvailablePositions();
+
+            SpawnPlayer(Character.Scope);
+            SpawnPlayer(Character.Scope);
         }
 
         /// <summary>

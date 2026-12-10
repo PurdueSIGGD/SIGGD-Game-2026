@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace PlayerSystem
@@ -17,11 +18,46 @@ namespace PlayerSystem
         private PlayerController playerController;
         private float invincibilityTimer = 0f;
 
+        private Action debugKillPlayer1;
+        private Action debugKillPlayer2;
+
         void Awake()
         {
             playerDeath = GetComponent<PlayerDeath>();
             playerController = GetComponent<PlayerController>();
             CurrentHealth = MaxHealth;
+        }
+
+        void OnEnable()
+        {
+            if (DebugSettings.Instance.EnableDebugInputs)
+            {
+                debugKillPlayer1 = () =>
+                {
+                    if (gameObject.GetComponent<Player>().PlayerIndex == 0)
+                    {
+                        KillPlayer();
+                    }
+                };
+                debugKillPlayer2 = () =>
+                {
+                    if (gameObject.GetComponent<Player>().PlayerIndex == 1)
+                    {
+                        KillPlayer();
+                    }
+                };
+                DebugSettings.Instance.OnKillPlayer1 += debugKillPlayer1;
+                DebugSettings.Instance.OnKillPlayer2 += debugKillPlayer2;
+            }
+        }
+
+        void OnDisable()
+        {
+            if (DebugSettings.Instance.EnableDebugInputs)
+            {
+                DebugSettings.Instance.OnKillPlayer1 -= debugKillPlayer1;
+                DebugSettings.Instance.OnKillPlayer2 -= debugKillPlayer2;
+            }
         }
 
         void Update()
@@ -77,6 +113,11 @@ namespace PlayerSystem
         public void ResetHealth()
         {
             CurrentHealth = MaxHealth;
+        }
+
+        private void KillPlayer()
+        {
+            TakeDamage(new DamageContext(MaxHealth, gameObject, gameObject));
         }
     }
 }
