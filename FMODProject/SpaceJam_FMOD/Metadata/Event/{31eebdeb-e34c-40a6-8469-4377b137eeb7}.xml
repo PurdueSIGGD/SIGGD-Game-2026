@@ -5,7 +5,7 @@
 			<value>Shop_Music</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{9d69ee4d-5b68-4775-962d-e523234ca0c9}</destination>
@@ -38,6 +38,9 @@
 		</relationship>
 	</object>
 	<object class="MasterTrack" id="{d179d8ac-0266-4920-9658-f8ed32ba70d7}">
+		<relationship name="modules">
+			<destination>{58fb234c-7d56-44b3-8036-af2530e254de}</destination>
+		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{ed050aff-78e8-409f-936d-73d4765080bf}</destination>
 		</relationship>
@@ -56,9 +59,12 @@
 	<object class="EventAutomatableProperties" id="{75ad3c2f-a431-4538-b4d6-f8916b12fb0f}" />
 	<object class="MarkerTrack" id="{355f6ce4-6530-4299-95c6-393d6df6877b}" />
 	<object class="Timeline" id="{08cbf362-f205-4383-b205-dd20708b1f41}">
-		<property name="isProxyEnabled">
-			<value>false</value>
-		</property>
+		<relationship name="modules">
+			<destination>{58fb234c-7d56-44b3-8036-af2530e254de}</destination>
+		</relationship>
+		<relationship name="markers">
+			<destination>{151f5578-4fa5-4b55-88d3-2d9699466273}</destination>
+		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{ed050aff-78e8-409f-936d-73d4765080bf}">
 		<relationship name="effectChain">
@@ -71,12 +77,34 @@
 			<destination>{5819536d-80c4-4c62-8e8a-9d264ae012ea}</destination>
 		</relationship>
 	</object>
+	<object class="SingleSound" id="{58fb234c-7d56-44b3-8036-af2530e254de}">
+		<property name="length">
+			<value>78</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{023efd0f-555a-446e-9a45-71ee41efecf5}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusEffectChain" id="{03d49d37-7771-4c97-beae-6fd2776db1d8}">
 		<relationship name="effects">
 			<destination>{f5c6f530-9f88-4e05-a3e5-f6e22347d3cf}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{9fd8dcf1-cdef-4a07-abca-44745ebc44b8}" />
+	<object class="LoopRegion" id="{151f5578-4fa5-4b55-88d3-2d9699466273}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="length">
+			<value>77.950000000000003</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{08cbf362-f205-4383-b205-dd20708b1f41}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{355f6ce4-6530-4299-95c6-393d6df6877b}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusEffectChain" id="{5f561142-3d83-49b0-9b79-f3b27f9efa66}">
 		<relationship name="effects">
 			<destination>{3aab78e1-7ff9-4d88-bd19-fdfe8a6b7c69}</destination>
