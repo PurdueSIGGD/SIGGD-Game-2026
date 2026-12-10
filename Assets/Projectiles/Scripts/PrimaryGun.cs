@@ -17,6 +17,7 @@ public class PrimaryGun : MonoBehaviour
 
     public int CurrentAmmo;
     public bool IsReloading;
+    public bool IsContinuouslyFiring;
 
     private float nextFireTime;
     private float reloadAccumulator;
@@ -35,7 +36,15 @@ public class PrimaryGun : MonoBehaviour
 
     private void OnEnable()
     {
-        input.FirePressed += Fire;
+        if (Weapon.AutomaticFiring) {
+            input.FirePressed += StartSustainedFire;
+            input.FireReleased += EndSustainedFire;
+        }
+        else
+        {
+            input.FireReleased += Fire;
+        }
+        
     }
 
     private void Start()
@@ -56,6 +65,7 @@ public class PrimaryGun : MonoBehaviour
     private void Update()
     {
         if (Weapon == null) return;
+        if (IsContinuouslyFiring) Fire();
     }
 
     private void Fire()
@@ -92,6 +102,16 @@ public class PrimaryGun : MonoBehaviour
         ApplyRecoil(-aimDir);
 
         StartReload();
+    }
+
+    private void StartSustainedFire()
+    {
+        IsContinuouslyFiring = true;
+    }
+
+    private void EndSustainedFire()
+    {
+        IsContinuouslyFiring = false;
     }
 
     private Vector2 GetShotDirection(Vector2 aimDir, int index, int count)
