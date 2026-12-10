@@ -91,6 +91,13 @@ namespace PlayerSystem
 
             if (hasInput)
             {
+                velocity = rb.linearVelocity;
+                Vector2 curDir = velocity.normalized;
+                if (velocity.sqrMagnitude > stats.SoftVelocity * stats.SoftVelocity) {
+                    // Debug.Log(curDir);
+                    if (Mathf.Abs(curDir.x) > Mathf.Abs(curDir.y)) {if (currentInputVector.x > 0 == curDir.x > 0) {currentInputVector.x = 0;}}
+                    else {if (currentInputVector.y > 0 == curDir.y > 0) {currentInputVector.y = 0;}}
+                }
                 if (!hadLastInput && velocity.sqrMagnitude < 0.001f)
                 {
                     rb.AddForce(currentInputVector * stats.Impulse, ForceMode2D.Impulse);

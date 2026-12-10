@@ -18,8 +18,11 @@ namespace PlayerSystem
         [SerializeField, Tooltip("Speed lost while not holding a direction, in units per second squared.")]
         private float deceleration = 4f;
 
+        [SerializeField, Tooltip("The top speed in units per second that your thruster can get you to.")]
+        private float softVelocity = 30f;
+
         [SerializeField, Tooltip("Top speed in units per second.")]
-        private float maxVelocity = 10f;
+        private float maxVelocity = 80f;
 
         [SerializeField, Tooltip("Impulse applied when moving from a standstill. Not currently used.")]
         private float impulse = 20f;
@@ -28,6 +31,7 @@ namespace PlayerSystem
         public float Mass => mass;
         public float Acceleration => acceleration;
         public float Deceleration => deceleration;
+        public float SoftVelocity => softVelocity;
         public float MaxVelocity => maxVelocity;
         public float Impulse => impulse;
 
