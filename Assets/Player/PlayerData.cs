@@ -24,12 +24,20 @@ namespace PlayerSystem
         [SerializeField, Tooltip("Impulse applied when moving from a standstill. Not currently used.")]
         private float impulse = 20f;
 
+        // speed phases
+        [SerializeField, Tooltip("The thresholds for the speed phases with index 0 being no phase active.")] 
+        private float[] speedPhaseLimits = {0f, 5f};
+        private float particleRate;
+        private ParticleSystem particles;
+
+
         public float MoveSpeed => moveSpeed;
         public float Mass => mass;
         public float Acceleration => acceleration;
         public float Deceleration => deceleration;
         public float MaxVelocity => maxVelocity;
         public float Impulse => impulse;
+        public ParticleSystem Particles => particles;
 
         [Header("Health")]
         [SerializeField, Tooltip("Health the player starts with.")]
@@ -48,6 +56,7 @@ namespace PlayerSystem
         public float ReviveHealth => reviveHealth;
         public float IframeDuration => iframeDuration;
         public float DamageSpeedDecrease => damageSpeedDecrease;
+        public float[] SpeedPhaseLimits => speedPhaseLimits;
 
         [Header("Ghost Stats")]
         [SerializeField, Tooltip("Base ghost speed before any deaths, in units per second.")]

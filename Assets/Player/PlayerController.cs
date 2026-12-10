@@ -1,4 +1,7 @@
+using Cysharp.Threading.Tasks.Triggers;
 using Mono.Cecil;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
+using UnityEditorInternal;
 using UnityEngine;
 
 namespace PlayerSystem
@@ -8,10 +11,10 @@ namespace PlayerSystem
     {
         [SerializeField] private PlayerData stats;
         [SerializeField] private Rigidbody2D rb;
-        [SerializeField] private float[] speedPhaseLimits = {0f, 5f};
         private PlayerHealth playerHealth;
         private PlayerInputHandler input;
         private Vector2 currentInputVector;
+        private ParticleSystem particles;
 
         private float storedSpeed = 0f;
         private bool stopHeld = false;
@@ -25,6 +28,7 @@ namespace PlayerSystem
             if (rb == null) rb = GetComponent<Rigidbody2D>();
             playerHealth = GetComponent<PlayerHealth>();
             input = GetComponent<PlayerInputHandler>();
+            particles = GetComponent<ParticleSystem>();
 
             rb.linearDamping = 0f; // set to zero currently because of space
             rb.mass = stats.Mass; // from PlayerData.cs
@@ -168,12 +172,17 @@ namespace PlayerSystem
             float speed = velocity.magnitude;
             int phase = 0;
 
-            while (speed >= speedPhaseLimits[phase])
+            while (speed >= stats.SpeedPhaseLimits[phase])
             {
                 phase++;
             }
 
             return phase;
+        }
+
+        public void ActivateParticles()
+        {
+            UnityEngine.ParticleSystem.MinMaxCurve emissionRate = particles.emission.rateOverTime;
         }
     }
 }
