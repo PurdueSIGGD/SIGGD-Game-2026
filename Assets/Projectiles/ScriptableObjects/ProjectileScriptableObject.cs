@@ -2,9 +2,11 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.Splines;
 using System.Collections.Generic;
+using System;
+using Unity.Netcode;
 
-[CreateAssetMenu(fileName = "ProjectileScriptableObject", menuName = "Scriptable Objects/ProjectileScriptableObject")]
-public class ProjectileScriptableObject : ScriptableObject 
+[CreateAssetMenu(fileName = "ProjectileScriptableObject", menuName = "Scriptable Objects/ProjectileScriptableObject"), Serializable]
+public class ProjectileScriptableObject : ScriptableObject, INetworkSerializable
 {
     public bool IsExplosive;
     public bool HasSpline;
@@ -90,5 +92,15 @@ public class ProjectileScriptableObject : ScriptableObject
         {
             HasSpline = false;
         }
+    }
+
+    public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+    {
+        serializer.SerializeValue(ref IsExplosive);
+        serializer.SerializeValue(ref HasSpline);
+        serializer.SerializeValue(ref Damage);
+        serializer.SerializeValue(ref Lifetime);
+        serializer.SerializeValue(ref Velocity);
+        serializer.SerializeValue(ref SpriteAngleOffset);
     }
 }

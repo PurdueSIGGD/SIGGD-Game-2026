@@ -29,12 +29,16 @@ public class ProjectileManager : NetworkSingleton<ProjectileManager>
     // will be called when a new projectile needs to be made
     private GameObject MakeProjectile()
     {
-        // we dont have a way to access transform or rotation so we just 0 them for now and theyll get set when the bullet values are populated
-        GameObject newBullet = Instantiate(bulletPrefab, Vector3.zero, Quaternion.identity);
-        bulletNetworkObject = newBullet.GetComponent<NetworkObject>();
-        bulletNetworkObject.Spawn();
-        newBullet.SetActive(false);
-        return newBullet;
+        // check to make sure the its the server making the bullet
+        if (NetworkManager.Singleton.IsServer) {
+            // we dont have a way to access transform or rotation so we just 0 them for now and theyll get set when the bullet values are populated
+            GameObject newBullet = Instantiate(bulletPrefab, Vector3.zero, Quaternion.identity);
+            bulletNetworkObject = newBullet.GetComponent<NetworkObject>();
+            bulletNetworkObject.Spawn();
+            newBullet.SetActive(false);
+            return newBullet;
+        }
+        return null;
     }
 
     private void OnRelease(GameObject pooledObject)
@@ -83,21 +87,23 @@ public class ProjectileManager : NetworkSingleton<ProjectileManager>
         {
             // Client -> Server because PingRpc sends to Server
             Debug.Log("client attempting to shoot from client");
-            PlayerWantsToShootRpc();
+            PlayerWantsToShootRpc(projectileScriptableObject, firePoint, direction, layerToHit, layerToIgnore);
         }
         else
         {
-            Debug.Log("Is not client so cannot request to shoot");
+            Debug.Log("Is not client so not requesting permission to shoot");
+            ShootProjectile(projectileScriptableObject, firePoint, direction, layerToHit, layerToIgnore);
         }
         
-        ShootProjectile(projectileScriptableObject, firePoint, direction, layerToHit, layerToIgnore);
+        
     }
 
     // RPC TESTING
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
-    public void PlayerWantsToShootRpc()
+    public void PlayerWantsToShootRpc(ProjectileScriptableObject projectileScriptableObject, Transform firePoint, Vector2 direction, LayerMask layerToHit, LayerMask layerToIgnore)
     {
         Debug.Log("sending RPC request");
+        ShootProjectile(projectileScriptableObject, firePoint, direction, layerToHit, layerToIgnore);
         RequestServerToShootRpc();
     }
 
@@ -142,9 +148,24 @@ public class ProjectileManager : NetworkSingleton<ProjectileManager>
     private void ShootProjectile(ProjectileScriptableObject projectileScriptableObject, Transform firePoint, Vector2 direction, LayerMask layerToHit, LayerMask layerToIgnore)
     {
         GameObject bullet = ProjectilePool.Get();
+        bullet.SetActive(true);
         Bullet bulletScript = bullet.GetComponent<Bullet>();
         bulletScript.PopulateBulletValues(projectileScriptableObject, firePoint, direction.normalized, layerToHit, layerToIgnore);
     }
+
+    // private void MultiplayerShootProjectile(string bulletType, Transform firePoint, Vector2 direction, LayerMask layerToHit, LayerMask layerToIgnore)
+    // {
+    //     GameObject bullet = ProjectilePool.Get();
+    //     bullet.SetActive(true);
+    //     Bullet bulletScript = bullet.GetComponent<Bullet>();
+    //     switch (bulletType)
+    //     {
+    //         case "BulletPistol":
+    //             bulletScript.PopulateBulletValues();
+    //             break;
+    //     }
+    //     bulletScript.PopulateBulletValues(projectileScriptableObject, firePoint, direction.normalized, layerToHit, layerToIgnore);
+    // }
     #endregion
 
     /// <summary>
