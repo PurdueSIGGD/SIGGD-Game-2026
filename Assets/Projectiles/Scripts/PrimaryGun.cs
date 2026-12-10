@@ -66,15 +66,16 @@ public class PrimaryGun : MonoBehaviour
             return;
         }
 
+        nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
+
         /*
         Vector2 mouseScreenPosition = InputManager.Instance.PointerScreenPosition;
         float distanceToCamera = FirePoint.position.z - Camera.main.transform.position.z;
         targetPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPosition.x, mouseScreenPosition.y, distanceToCamera));
-
-        nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
         Vector2 aimDir = ((Vector2)((Vector3)targetPos - FirePoint.position)).normalized;
         if (aimDir == Vector2.zero) aimDir = Vector2.right;
         */
+
 
         Vector2 aimDir = -(armRotatePoint.position - FirePoint.position).normalized;
 
