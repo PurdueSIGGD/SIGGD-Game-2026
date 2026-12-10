@@ -41,4 +41,24 @@ public class AudioManager : MonoBehaviour
         var instance = RuntimeManager.CreateInstance(audio);
         instance.start();
     }
+
+    public static bool IsPlaying(EventReference audio)
+    {
+        if (audio.IsNull)
+            return false;
+
+        RuntimeManager.StudioSystem.getEventByID(audio.Guid, out EventDescription description);
+        if (!description.isValid())
+            return false;
+
+        description.getInstanceList(out EventInstance[] instances);
+        foreach (EventInstance instance in instances)
+        {
+            instance.getPlaybackState(out PLAYBACK_STATE state);
+            if (state != PLAYBACK_STATE.STOPPED)
+                return true;
+        }
+
+        return false;
+    }
 }
