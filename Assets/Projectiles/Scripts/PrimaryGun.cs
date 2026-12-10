@@ -36,7 +36,8 @@ public class PrimaryGun : MonoBehaviour
 
     private void OnEnable()
     {
-        if (Weapon.AutomaticFiring) {
+        if (Weapon.AutomaticFiring) 
+        {
             input.FirePressed += StartSustainedFire;
             input.FireReleased += EndSustainedFire;
         }
