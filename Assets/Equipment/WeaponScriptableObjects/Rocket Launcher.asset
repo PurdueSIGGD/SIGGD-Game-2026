@@ -16,7 +16,7 @@ MonoBehaviour:
   WeaponName: Test Sniper
   NumBullets: 1
   Spread: 0
-  ReloadTime: 10
+  ReloadTime: 5
   Offset: 0
   Recoil: 100
   AmmoCapacity: 1
