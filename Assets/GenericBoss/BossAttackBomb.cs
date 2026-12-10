@@ -12,14 +12,14 @@ public class BossAttackBomb : BossAttack
     [field: SerializeField] private int Delay {get; set;} = 0;
 
     private System.Random rng = new System.Random();
-    override public async UniTask Shoot(GameObject bossObject)
+    override public async void Shoot(GameObject bossObject, Vector3 position)
     {
         
         Player[] players = PlayerRegistry.Players;
         Player target = GameObject.FindAnyObjectByType<Player>();
 
         GameObject targetObject = new GameObject();
-        targetObject.transform.position = new Vector3(Origin[0], Origin[1], 0);
+        targetObject.transform.position = new Vector3(position.x, position.y, 0);
 
         Rigidbody2D target_rb = target.gameObject.GetComponent<Rigidbody2D>();
 

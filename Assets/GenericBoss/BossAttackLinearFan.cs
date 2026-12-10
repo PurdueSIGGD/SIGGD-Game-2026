@@ -13,19 +13,19 @@ public class BossAttackLinearFan : BossAttack
     [field: SerializeField] private float AngleOffset {get; set;} = 0f;
     [field: SerializeField] private float HOffset {get; set;} = 0f;
 
-    override public async UniTask Shoot(GameObject bossObject)
+    override public async void Shoot(GameObject bossObject, Vector3 position)
     {
         GameObject targetObject = new GameObject();
-        targetObject.transform.position = new Vector3(Origin[0], Origin[1], 0);
+        targetObject.transform.position = new Vector3(position.x, position.y, 0);
         float newAngle = InitAngle * (float) Math.PI / 180;
         for (int i = 0; i < ProjectileCount; i++)
         {
             AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_ShootScrap);
 
-            Vector2 angle = new Vector2((float) Math.Sin(newAngle), (float) Math.Cos(newAngle));
+            Vector2 angle = new Vector2((float) Math.Cos(newAngle), (float) Math.Sin(newAngle));
             ProjectileManager.Instance.ShootProjectileTowardsDirection(Pso, targetObject.transform, angle);
             newAngle = newAngle + AngleOffset * (float) Math.PI / 180;
-            targetObject.transform.position = new Vector3(targetObject.transform.position.x + HOffset, Origin[1], 0);
+            targetObject.transform.position = new Vector3(targetObject.transform.position.x + HOffset, position.y, 0);
             await UniTask.Delay(Delay);
         }
         Destroy(targetObject);
