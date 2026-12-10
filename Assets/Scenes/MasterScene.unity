@@ -207,6 +207,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2291770052435251973, guid: b554ad2d236480e4dacfea416b0b9143, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 257.3999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2291770052435251973, guid: b554ad2d236480e4dacfea416b0b9143, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -66.3999
+      objectReference: {fileID: 0}
     - target: {fileID: 7772192629178785447, guid: b554ad2d236480e4dacfea416b0b9143, type: 3}
       propertyPath: m_Name
       value: HUD
@@ -1948,6 +1956,10 @@ PrefabInstance:
     - target: {fileID: 7392582829361785645, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658734221258932683, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
+      propertyPath: orthographic size
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
