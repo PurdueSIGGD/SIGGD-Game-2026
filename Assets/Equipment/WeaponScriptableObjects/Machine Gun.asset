@@ -18,7 +18,7 @@ MonoBehaviour:
   Spread: 5
   ReloadTime: 30
   Offset: 5
-  Recoil: 3
+  Recoil: 5
   AmmoCapacity: 50
   FireSpeed: 1000
   WeaponVisualPrefab: {fileID: 3419575299417558390, guid: 60f73b4ec213d5748a5979e75f163767, type: 3}
