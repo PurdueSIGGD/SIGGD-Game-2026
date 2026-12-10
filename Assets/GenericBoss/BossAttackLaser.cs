@@ -5,7 +5,7 @@ using Cysharp.Threading.Tasks;
 [CreateAssetMenu(fileName = "BossAttackLaser", menuName = "Data/BossAttackLaser")]
 public class BossAttackLaser : BossAttack
 {
-    [field: SerializeField] private Vector2 Origin {get; set;} = Vector2.zero;
+    [field: SerializeField] private Vector3 Origin {get; set;} = Vector3.zero;
     [field: SerializeField] private float Length {get; set;}
     [field: SerializeField] private float LeftAngle {get; set;}
     [field: SerializeField] private float RightAngle {get; set;}
@@ -14,13 +14,13 @@ public class BossAttackLaser : BossAttack
     [field: SerializeField] private GameObject Laser {get; set;}
 
 
-    override public async UniTask Shoot(GameObject bossObject)
+    override public async void Shoot(GameObject bossObject, Vector3 position)
     {
         AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_Laser);
         
-        GameObject laserL = Instantiate(Laser, Origin, Quaternion.identity);
-        laserL.GetComponent<Laser>().InitLaser(Length, LeftAngle, Origin, Damage, Lifetime);
-        GameObject laserR = Instantiate(Laser, Origin, Quaternion.identity);
-        laserR.GetComponent<Laser>().InitLaser(Length, RightAngle, Origin, Damage, Lifetime);
+        GameObject laserL = Instantiate(Laser, position, Quaternion.identity);
+        laserL.GetComponent<Laser>().InitLaser(Length, LeftAngle, position, Damage, Lifetime);
+        GameObject laserR = Instantiate(Laser, position, Quaternion.identity);
+        laserR.GetComponent<Laser>().InitLaser(Length, RightAngle, position, Damage, Lifetime);
     }
 }

@@ -18,6 +18,7 @@ namespace PlayerSystem
         private const float MinAimSqrMagnitude = 0.0001f;
 
         private PlayerInput playerInput;
+        private InputActionMap playerActionMap;
         private InputAction moveAction;
         private InputAction aimAction;
         private InputAction pointAction;
@@ -48,6 +49,7 @@ namespace PlayerSystem
 
             // These names match the Player map in Assets/Input/InputActions.inputactions.
             InputActionMap actions = playerInput.actions.FindActionMap("Player", true);
+            playerActionMap = playerInput.actions.FindActionMap("Player", true);
             moveAction = actions.FindAction("Move", true);
             aimAction = actions.FindAction("Aim", true);
             pointAction = actions.FindAction("Point", true);
@@ -71,16 +73,32 @@ namespace PlayerSystem
             useToolAltAction.performed -= OnUseToolAltPerformed;
         }
 
+        /// <summary>
+        /// Disables the action map.
+        /// </summary>
+        public void DisableInput()
+        {
+            playerActionMap.Disable();
+        }
+
+        /// <summary>
+        /// Enables the action map.
+        /// </summary>
+        public void EnableInput()
+        {
+            playerActionMap.Enable();
+        }
+
         /**
          * <summary>
          * Returns the direction the player is aiming from <paramref name="origin"/>, where mouse players aim at the
          * cursor and gamepad players aim with the right stick.
          * </summary>
          */
-        public Vector2 GetAimDirection(Vector2 origin)
+        public Vector2 GetAimDirection(Vector2 origin, Camera camera)
         {
             Vector2 aim = playerInput.currentControlScheme == KeyboardMouseScheme
-                ? GetPointerWorldPosition() - origin : aimAction.ReadValue<Vector2>();
+                ? GetPointerWorldPosition(camera) - origin : aimAction.ReadValue<Vector2>();
 
             if (aim.sqrMagnitude > MinAimSqrMagnitude)
             {
@@ -89,9 +107,8 @@ namespace PlayerSystem
             return lastAimDirection;
         }
 
-        private Vector2 GetPointerWorldPosition()
+        private Vector2 GetPointerWorldPosition(Camera camera)
         {
-            Camera camera = Camera.main;
             Vector2 screenPosition = pointAction.ReadValue<Vector2>();
 
             // This will also work for perspective cameras

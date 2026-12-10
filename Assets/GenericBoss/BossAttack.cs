@@ -17,5 +17,5 @@ public abstract class BossAttack : ScriptableObject
     /// <summary>
     /// Performs the attack. The returned task completes once the attack has finished firing.
     /// </summary>
-    public abstract UniTask Shoot(GameObject bossObject);
+    public abstract void Shoot(GameObject bossObject, Vector3 position);
 }
