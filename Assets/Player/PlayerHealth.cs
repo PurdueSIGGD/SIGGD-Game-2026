@@ -11,7 +11,7 @@ namespace PlayerSystem
         [SerializeField] private PlayerData stats;
         public float CurrentHealth { get; private set; }
         public float MaxHealth => stats.MaxHealth;
-        public bool IsAlive => CurrentHealth > 0.0f;
+        public bool IsAlive => CurrentHealth > 0.0f || DebugSettings.Instance.DisablePlayerDeath;
 
         private PlayerDeath playerDeath;
         private PlayerController playerController;
