@@ -1919,11 +1919,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7392582829361785645, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.16
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 7392582829361785645, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.8
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 7392582829361785645, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
       propertyPath: m_LocalPosition.z
