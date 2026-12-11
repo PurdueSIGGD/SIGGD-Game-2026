@@ -15,6 +15,12 @@ public class PrimaryWeapon : ScriptableObject, IEquipment
     public GameObject WeaponVisualPrefab; // prefab for what the gun should look like when equipped
     public float WeaponVisualRotationOffset; // for if model needs to be facing a different direction when spawned probably not needed but good to have
 
+    public void SetSpread(float newSpread) => Spread = newSpread;
+    public void SetReloadTime(float newReloadTime) => ReloadTime = newReloadTime;
+    public void SetRecoil(float newRecoil) => Recoil = newRecoil;
+    public void SetAmmoCapacity(int newAmmoCapacity) => AmmoCapacity = newAmmoCapacity;
+    public void SetFireSpeed(float newFireSpeed) => FireSpeed = newFireSpeed;
+
     public void Use()
     {
 

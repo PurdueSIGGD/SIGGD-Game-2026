@@ -58,5 +58,17 @@ namespace PlayerSystem
 
         public float BaseGhostSpeed => baseGhostSpeed;
         public float DeathSpeedIncrease => deathSpeedIncrease;
+
+        // setter slop to allow for editing the values in the runtime instance of playerData (check PlayerStats.cs if you need to know more)
+        public void SetMoveSpeed(float newMoveSpeed) => moveSpeed = newMoveSpeed;
+        public void SetMass(float newMass) => mass = newMass;
+        public void SetAcceleration(float newAcceleration) => acceleration = newAcceleration;
+        public void SetDeceleration(float newDeceleration) => deceleration = newDeceleration;
+        public void SetMaxVelocity(float newMaxVelocity) => maxVelocity = newMaxVelocity;
+        public void SetImpulse(float newImpulse) => impulse = newImpulse;
+        public void SetMaxHealth(float newMaxHealth) => maxHealth = newMaxHealth;
+        public void SetReviveHealth(float newReviveHealth) => reviveHealth = newReviveHealth;
+        public void SetIframeDuration(float newIframeDuration) => iframeDuration = newIframeDuration;
+        public void SetDamageSpeedDecrease(float newDamageSpeedDecrease) => damageSpeedDecrease = newDamageSpeedDecrease;
     }
 }
