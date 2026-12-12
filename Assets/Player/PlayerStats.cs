@@ -4,58 +4,142 @@ namespace PlayerSystem
 {
     public class PlayerStats : MonoBehaviour
     {
-        [SerializeField] private PlayerData baseData;
+        [SerializeField] private PlayerData basePlayerData;
+
+        // both of these original references will be getting changed to different objects during runtime which will mean we'll have to destroy and remake a new cur object each time and then apply the passive which is annoying
+        [SerializeField] private PrimaryWeapon baseWeaponData;
+        [SerializeField] private ToolData baseToolData;
+
         [SerializeField] private PassiveObject curPassive;
 
         // this data will get altered by the passive and is what the rest of the player system will get when accessing the players data
-        private PlayerData curData;
+        private PlayerData curPlayerData;
+        private PrimaryWeapon curWeaponData;
+        private ToolData curToolData;
 
         void Awake()
         {
-            curData = Instantiate(baseData);
+            if (basePlayerData != null) curPlayerData = Instantiate(basePlayerData);
+            if (baseWeaponData != null) curWeaponData = Instantiate(baseWeaponData);
+            if (baseToolData != null) curToolData = Instantiate(baseToolData);
         }
 
         private void OnDestroy()
         {
-            if (curData != null) Destroy(curData);
+            if (curPlayerData != null) Destroy(curPlayerData);
         }
 
         // the equipment manager will call this when the player equips a new passive
-        public void EquipPassive(PassiveObject newPassive)
+        public void EquipPassivePlayer(PassiveObject newPassive)
         {
+            // reset player data to clear any previous passives that mightve been applied to it
+            if (curPlayerData != null) Destroy(curPlayerData);
+            curPlayerData = Instantiate(basePlayerData);
+
+            // apply any passive modifiers to the player
             StatModifier[] modifiers = newPassive.Modifiers;
             for (int i = 0; i < modifiers.Length; i++)
             {
                 StatModifier curModifier = modifiers[i];
-                if (curModifier.Stat == Stat.MoveSpeed)
-                {
-                    float newMoveSpeed = ChangeStatBy(curData.MoveSpeed, curModifier.Type, curModifier.Amount);
-                    curData.SetMoveSpeed(newMoveSpeed);
-                }
-                /*
-                // player stuff
-                MoveSpeed,
-                Mass,
-                Acceleration,
-                Deceleration,
-                MaxVelocity,
-                Impulse,
-                MaxHealth,
-                reviveHealth,
-                IframeDuration,
-                DamageSpeedDecrease,
 
-                // gun stuff
-                Spread,
-                ReloadSpeed,
-                Recoil,
-                AmmoCapacity,
-                FireSpeed,
-    
-                // tool stuff
-                ToolCooldown
-                */
+                switch (curModifier.Stat)
+                {
+                    case Stat.MoveSpeed:
+                        float newMoveSpeed = ChangeStatBy(curPlayerData.MoveSpeed, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetMoveSpeed(newMoveSpeed);
+                        break;
+                    case Stat.Mass:
+                        float newMass = ChangeStatBy(curPlayerData.Mass, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetMass(newMass);
+                        break;
+                    case Stat.Acceleration:
+                        float newAcceleration = ChangeStatBy(curPlayerData.Acceleration, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetAcceleration(newAcceleration);
+                        break;
+                    case Stat.Deceleration:
+                        float newDeceleration = ChangeStatBy(curPlayerData.Deceleration, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetDeceleration(newDeceleration);
+                        break;
+                    case Stat.MaxVelocity:
+                        float newMaxVelocity = ChangeStatBy(curPlayerData.MaxVelocity, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetMaxVelocity(newMaxVelocity);
+                        break;
+                    case Stat.Impulse:
+                        float newImpulse = ChangeStatBy(curPlayerData.Impulse, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetImpulse(newImpulse);
+                        break;
+                    case Stat.MaxHealth:
+                        float newMaxHealth = ChangeStatBy(curPlayerData.MaxHealth, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetMaxHealth(newMaxHealth);
+                        break;
+                    case Stat.ReviveHealth:
+                        float newReviveHealth = ChangeStatBy(curPlayerData.ReviveHealth, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetReviveHealth(newReviveHealth);
+                        break;
+                    case Stat.IframeDuration:
+                        float newIframeDuration = ChangeStatBy(curPlayerData.IframeDuration, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetIframeDuration(newIframeDuration);
+                        break;
+                    case Stat.DamageSpeedDecrease:
+                        float newDamageSpeedDecrease = ChangeStatBy(curPlayerData.DamageSpeedDecrease, curModifier.Type, curModifier.Amount);
+                        curPlayerData.SetDamageSpeedDecrease(newDamageSpeedDecrease);
+                        break;
+                }
             }
+        }
+
+        public void EquipPassiveGun(PassiveObject newPassive)
+        {
+            // reset the weapon data since the weapon may have changed/been updated since this was last called
+            if (curWeaponData != null) Destroy(curWeaponData);
+            curWeaponData = Instantiate(baseWeaponData);
+
+            // apply any passive modifiers to the weapon
+            StatModifier[] modifiers = newPassive.Modifiers;
+            for (int i = 0; i < modifiers.Length; i++)
+            {
+                StatModifier curModifier = modifiers[i];
+
+                switch (curModifier.Stat)
+                {
+                    /*
+                    // gun stuff
+                    Spread,
+                    ReloadSpeed,
+                    Recoil,
+                    AmmoCapacity,
+                    FireSpeed,
+                    */
+                }
+            }
+        }
+
+        public void EquipPassiveTool(PassiveObject newPassive)
+        {
+            // reset tool data
+            if (curToolData != null) Destroy(curToolData);
+            curToolData = Instantiate(baseToolData);
+
+            StatModifier[] modifiers = newPassive.Modifiers;
+            for (int i = 0; i < modifiers.Length; i++)
+            {
+                StatModifier curModifier = modifiers[i];
+
+                switch (curModifier.Stat)
+                {
+                    /*
+                    // tool stuff
+                    ToolCooldown
+                    */
+                }
+            }
+        }
+
+        public void EquipPassive(PassiveObject newPassive)
+        {
+            EquipPassivePlayer(newPassive);
+            EquipPassiveGun(newPassive);
+            EquipPassiveTool(newPassive);
         }
 
         private float ChangeStatBy(float ogAmount, ModificationType type, float changeAmount)
@@ -79,9 +163,26 @@ namespace PlayerSystem
             return newAmount;
         }
 
+        // setter methods for the equip weapon and equip tool methods to call so that passives properly update with new weapons when the player equips new weapons
+        public void SetPrimaryWeaponData(PrimaryWeapon newPrimaryWeapon)
+        {
+            baseWeaponData = newPrimaryWeapon;
+
+            // requip passive afterwards to apply any passive stat changes to the now new and uncahnged gun but since gun is the only thing that changed we only need to reset and reupdate the gun. this is making me thing maybe a better way of doing this is having all these fuckass switch statements inside an OnValidate() which is stored in the passive itself and then checks some bools for if the passive actually changes those stats to see if running the destroy and recheck is even worth it cuz then the only compute cost is a little but in the editor. fuck now i gotta do that its a lot better i hate it here
+            // the big long ifs will still be needed btw to actually apply the stats this just makes it a little nicer to swap weapons and tools 
+            EquipPassiveGun(curPassive);
+        }
+
+        public void SetToolData(ToolData newToolData)
+        {
+            baseToolData = newToolData;
+
+            EquipPassive(curPassive);
+        }
+
         public PlayerData GetPlayerData()
         {
-            return curData;
+            return curPlayerData;
         }
     }
 }

@@ -13,7 +13,7 @@ public enum Stat
     MaxVelocity,
     Impulse,
     MaxHealth,
-    reviveHealth,
+    ReviveHealth,
     IframeDuration,
     DamageSpeedDecrease,
 
@@ -49,4 +49,17 @@ public class PassiveObject : ScriptableObject
     public Sprite IconSprite;
     public Vector2 IconScale = new Vector2(1, 1); // might not actually be needed since this will all be in UI but i dunno
     public StatModifier[] Modifiers;
+
+    [SerializeField] private bool playerStatsEdited = false;
+    [SerializeField] private bool weaponStatsEdited = false;
+    [SerializeField] private bool toolStatsEdited = false;
+
+    public bool PlayerStatsEdited => playerStatsEdited;
+    public bool WeaponStatsEdited => weaponStatsEdited;
+    public bool ToolStatsEdited => toolStatsEdited;
+
+    private void OnValidate()
+    {
+        // check through all the stats with a big long switch case and mark what it changes to save on some compute later
+    }
 }
