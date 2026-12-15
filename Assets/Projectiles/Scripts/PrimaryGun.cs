@@ -53,6 +53,8 @@ public class PrimaryGun : MonoBehaviour
         if (Weapon != null)
         {
             CurrentAmmo = Weapon.AmmoCapacity;
+            if (Weapon.FireSpeed == 0) {Weapon.FireSpeed = 1;}
+            nextFireTime = 1/Weapon.FireSpeed;
         }
         else
         {
@@ -71,11 +73,12 @@ public class PrimaryGun : MonoBehaviour
 
     private void Fire()
     {
-        if (CurrentAmmo <= 0 || Time.time < nextFireTime)
+        if (CurrentAmmo <= 0 || nextFireTime < 1/Weapon.FireSpeed)
         {
             AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
             return;
         }
+        nextFireTime = 0;
 
         nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
 

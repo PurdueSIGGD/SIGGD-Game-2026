@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8967552114848326716
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7115679079607544694}
+  - component: {fileID: 5048746376883743598}
+  m_Layer: 0
+  m_Name: OutandAround
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7115679079607544694
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8967552114848326716}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -14, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5048746376883743598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8967552114848326716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 0
+        y: 0
+        z: 0
+      TangentIn:
+        x: -0
+        y: -0
+        z: -3.1241
+      TangentOut:
+        x: 0
+        y: 0
+        z: 3.1241
+      Rotation:
+        value:
+          x: 0.6648724
+          y: -0.24071698
+          z: 0.24071702
+          w: -0.6648724
+    - Position:
+        x: 20
+        y: 24
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -8.229089
+      TangentOut:
+        x: 0
+        y: 0
+        z: 8.229089
+      Rotation:
+        value:
+          x: 0.6250524
+          y: 0.33062005
+          z: -0.33062008
+          w: -0.6250523
+    - Position:
+        x: 2
+        y: 19
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -6.0580397
+      TangentOut:
+        x: 0
+        y: 0
+        z: 6.0580397
+      Rotation:
+        value:
+          x: -0.17176381
+          y: -0.6859279
+          z: 0.6859279
+          w: 0.17176391
+    - Position:
+        x: -4
+        y: 9
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -5.8724265
+      TangentOut:
+        x: 0
+        y: 0
+        z: 5.8724265
+      Rotation:
+        value:
+          x: -0.5692323
+          y: -0.41949308
+          z: 0.41949308
+          w: 0.5692325
+    - Position:
+        x: -18
+        y: 23
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -6.2856965
+      TangentOut:
+        x: 0
+        y: 0
+        z: 6.2856965
+      Rotation:
+        value:
+          x: -0.7038044
+          y: -0.068259396
+          z: 0.0682594
+          w: 0.7038044
+    - Position:
+        x: 0
+        y: 35
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -5.227095
+      TangentOut:
+        x: 0
+        y: 0
+        z: 5.227095
+      Rotation:
+        value:
+          x: -0.7070823
+          y: -0.0058895517
+          z: 0.0058895517
+          w: 0.7070822
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []

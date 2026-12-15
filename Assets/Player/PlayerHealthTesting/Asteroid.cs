@@ -23,7 +23,7 @@ public class Asteroid : MonoBehaviour
     {
         if ((startPos - rb.position).magnitude > 20f)
         {
-            Destroy(gameObject);
+            // Destroy(gameObject);
         }
     }
 
@@ -37,8 +37,11 @@ public class Asteroid : MonoBehaviour
                 Attacker = gameObject,
                 Victim = collision.otherCollider.gameObject
             });
-            
         }
+        // if (collision.collider.CompareTag("bullet"))
+        // {
+        //     Destroy(collision.otherCollider.gameObject)
+        // }
         Destroy(gameObject);
     }
 }
