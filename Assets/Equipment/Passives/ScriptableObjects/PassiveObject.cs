@@ -19,7 +19,7 @@ public enum Stat
 
     // gun stuff
     Spread,
-    ReloadSpeed,
+    ReloadTime,
     Recoil,
     AmmoCapacity,
     FireSpeed,
@@ -57,9 +57,4 @@ public class PassiveObject : ScriptableObject
     public bool PlayerStatsEdited => playerStatsEdited;
     public bool WeaponStatsEdited => weaponStatsEdited;
     public bool ToolStatsEdited => toolStatsEdited;
-
-    private void OnValidate()
-    {
-        // check through all the stats with a big long switch case and mark what it changes to save on some compute later
-    }
 }

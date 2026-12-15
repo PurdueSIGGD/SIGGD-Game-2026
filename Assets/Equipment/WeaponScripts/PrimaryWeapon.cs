@@ -25,7 +25,6 @@ public class PrimaryWeapon : ScriptableObject, IEquipment
     {
 
     }
-
 }
 /* this class creates a scriptable object for gun weapons! simply create a new scriptable object
  * in the editor and then fill in values to create your gun. PrimaryGun will use this scriptable object

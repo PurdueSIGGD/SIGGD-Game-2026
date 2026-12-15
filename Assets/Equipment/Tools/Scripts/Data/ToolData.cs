@@ -9,4 +9,6 @@ public class ToolData : ScriptableObject
     public float Cooldown { get; private set; } = 0;
     [field: SerializeField, Tooltip("Tool item sprite")]
     public Sprite Sprite { get; private set; }
+
+    public void SetCooldown(float newCooldown) => Cooldown = newCooldown;
 }

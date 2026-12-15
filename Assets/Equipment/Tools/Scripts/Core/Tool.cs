@@ -9,7 +9,7 @@ public abstract class Tool : MonoBehaviour
     public void Use()
     {
         if (Time.time < nextUseTime) return;
-        nextUseTime = Time.time + data.cooldown;
+        nextUseTime = Time.time + data.Cooldown;
         OnUse();
     }
 

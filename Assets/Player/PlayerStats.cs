@@ -17,27 +17,33 @@ namespace PlayerSystem
         private PrimaryWeapon curWeaponData;
         private ToolData curToolData;
 
-        void Awake()
+        #region Private Methods
+        private void Awake()
         {
             if (basePlayerData != null) curPlayerData = Instantiate(basePlayerData);
+            else Debug.LogError("Base player data missing from the PlayerStats script.");
             if (baseWeaponData != null) curWeaponData = Instantiate(baseWeaponData);
+            else Debug.LogError("Base weapon data missing from the PlayerStats script.");
             if (baseToolData != null) curToolData = Instantiate(baseToolData);
+            else Debug.LogError("Base tool data missing from the PlayerStats script.");
         }
 
         private void OnDestroy()
         {
             if (curPlayerData != null) Destroy(curPlayerData);
+            if (curWeaponData != null) Destroy(curWeaponData);
+            if (curToolData != null) Destroy(curToolData);
         }
 
-        // the equipment manager will call this when the player equips a new passive
-        public void EquipPassivePlayer(PassiveObject newPassive)
+        // individual equip methods are for when the data that the passive is affecting gets updated as opposed to the passive itself
+        private void EquipPassivePlayer()
         {
             // reset player data to clear any previous passives that mightve been applied to it
             if (curPlayerData != null) Destroy(curPlayerData);
             curPlayerData = Instantiate(basePlayerData);
 
             // apply any passive modifiers to the player
-            StatModifier[] modifiers = newPassive.Modifiers;
+            StatModifier[] modifiers = curPassive.Modifiers;
             for (int i = 0; i < modifiers.Length; i++)
             {
                 StatModifier curModifier = modifiers[i];
@@ -88,58 +94,65 @@ namespace PlayerSystem
             }
         }
 
-        public void EquipPassiveGun(PassiveObject newPassive)
+        // individual equip methods are for when the data that the passive is affecting gets updated as opposed to the passive itself
+        private void EquipPassivePrimaryWeapon()
         {
             // reset the weapon data since the weapon may have changed/been updated since this was last called
             if (curWeaponData != null) Destroy(curWeaponData);
             curWeaponData = Instantiate(baseWeaponData);
 
             // apply any passive modifiers to the weapon
-            StatModifier[] modifiers = newPassive.Modifiers;
+            StatModifier[] modifiers = curPassive.Modifiers;
             for (int i = 0; i < modifiers.Length; i++)
             {
                 StatModifier curModifier = modifiers[i];
 
                 switch (curModifier.Stat)
                 {
-                    /*
-                    // gun stuff
-                    Spread,
-                    ReloadSpeed,
-                    Recoil,
-                    AmmoCapacity,
-                    FireSpeed,
-                    */
+                    case Stat.Spread:
+                        float newSpread = ChangeStatBy(curWeaponData.Spread, curModifier.Type, curModifier.Amount);
+                        curWeaponData.SetSpread(newSpread);
+                        break;
+                    case Stat.ReloadTime:
+                        float newReloadTime = ChangeStatBy(curWeaponData.ReloadTime, curModifier.Type, curModifier.Amount);
+                        curWeaponData.SetReloadTime(newReloadTime);
+                        break;
+                    case Stat.Recoil:
+                        float newRecoil = ChangeStatBy(curWeaponData.Recoil, curModifier.Type, curModifier.Amount);
+                        curWeaponData.SetRecoil(newRecoil);
+                        break;
+                    case Stat.AmmoCapacity:
+                        int newAmmoCapacity = Mathf.RoundToInt(ChangeStatBy(curWeaponData.AmmoCapacity, curModifier.Type, curModifier.Amount));
+                        curWeaponData.SetAmmoCapacity(newAmmoCapacity);
+                        break;
+                    case Stat.FireSpeed:
+                        float newFireSpeed = ChangeStatBy(curWeaponData.FireSpeed, curModifier.Type, curModifier.Amount);
+                        curWeaponData.SetFireSpeed(newFireSpeed);
+                        break;
                 }
             }
         }
 
-        public void EquipPassiveTool(PassiveObject newPassive)
+        // individual equip methods are for when the data that the passive is affecting gets updated as opposed to the passive itself
+        private void EquipPassiveTool()
         {
             // reset tool data
             if (curToolData != null) Destroy(curToolData);
             curToolData = Instantiate(baseToolData);
 
-            StatModifier[] modifiers = newPassive.Modifiers;
+            StatModifier[] modifiers = curPassive.Modifiers;
             for (int i = 0; i < modifiers.Length; i++)
             {
                 StatModifier curModifier = modifiers[i];
 
                 switch (curModifier.Stat)
                 {
-                    /*
-                    // tool stuff
-                    ToolCooldown
-                    */
+                    case Stat.ToolCooldown:
+                        float newToolCooldown = ChangeStatBy(curToolData.Cooldown, curModifier.Type, curModifier.Amount);
+                        curToolData.SetCooldown(newToolCooldown);
+                        break;
                 }
             }
-        }
-
-        public void EquipPassive(PassiveObject newPassive)
-        {
-            EquipPassivePlayer(newPassive);
-            EquipPassiveGun(newPassive);
-            EquipPassiveTool(newPassive);
         }
 
         private float ChangeStatBy(float ogAmount, ModificationType type, float changeAmount)
@@ -162,17 +175,40 @@ namespace PlayerSystem
 
             return newAmount;
         }
+        #endregion
+
+        #region Public Methods
+        /// <summary>
+        /// Resets all the datas to base then updates each data with the new passive (it just calls EquipPassivePlayer, Gun and Tool)
+        /// </summary>
+        /// <param name="newPassive"></param>
+        public void EquipPassive(PassiveObject newPassive)
+        {
+            curPassive = newPassive;
+
+            EquipPassivePlayer();
+            EquipPassivePrimaryWeapon();
+            EquipPassiveTool();
+        }
 
         // setter methods for the equip weapon and equip tool methods to call so that passives properly update with new weapons when the player equips new weapons
+        /// <summary>
+        /// Updates the current PrimaryWeapon data in PlayerStats.cs and then updates the changes that the currently equipped passive had on the gun to the new gun
+        /// </summary>
+        /// <param name="newPrimaryWeapon"></param>
         public void SetPrimaryWeaponData(PrimaryWeapon newPrimaryWeapon)
         {
             baseWeaponData = newPrimaryWeapon;
 
             // requip passive afterwards to apply any passive stat changes to the now new and uncahnged gun but since gun is the only thing that changed we only need to reset and reupdate the gun. this is making me thing maybe a better way of doing this is having all these fuckass switch statements inside an OnValidate() which is stored in the passive itself and then checks some bools for if the passive actually changes those stats to see if running the destroy and recheck is even worth it cuz then the only compute cost is a little but in the editor. fuck now i gotta do that its a lot better i hate it here
             // the big long ifs will still be needed btw to actually apply the stats this just makes it a little nicer to swap weapons and tools 
-            EquipPassiveGun(curPassive);
+            EquipPassivePrimaryWeapon();
         }
 
+        /// <summary>
+        /// Updates the current ToolData in the PlayerStats.cs then updates any chaanges that the currently equipped passive had on the tool to the new tool
+        /// </summary>
+        /// <param name="newToolData"></param>
         public void SetToolData(ToolData newToolData)
         {
             baseToolData = newToolData;
@@ -180,9 +216,44 @@ namespace PlayerSystem
             EquipPassive(curPassive);
         }
 
+        /// <summary>
+        /// Most likely this wont be needed as the PlayerData shouldn't be radically changing during runtime but just in case
+        /// </summary>
+        /// <param name="newPlayerData"></param>
+        public void SetPlayerData(PlayerData newPlayerData)
+        {
+            // probably not actually needed but its here ig
+            basePlayerData = newPlayerData;
+
+            EquipPassive(curPassive);
+        }
+
+        /// <summary>
+        /// For when an external script needs to access the PlayerData with the changes the passive applies
+        /// </summary>
+        /// <returns></returns>
         public PlayerData GetPlayerData()
         {
             return curPlayerData;
         }
+
+        /// <summary>
+        /// For when an external script needs to access the PrimaryWeaponData with the changes the passive applies
+        /// </summary>
+        /// <returns></returns>
+        public PrimaryWeapon GetPrimaryWeaponData()
+        {
+            return curWeaponData;
+        }
+
+        /// <summary>
+        /// For when an external script needs to access the ToolData with the changes the passive applies
+        /// </summary>
+        /// <returns></returns>
+        public ToolData GetToolData()
+        {
+            return curToolData;
+        }
+        #endregion
     }
 }
