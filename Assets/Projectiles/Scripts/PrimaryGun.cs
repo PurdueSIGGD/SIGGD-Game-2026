@@ -17,6 +17,7 @@ public class PrimaryGun : MonoBehaviour
 
     public int CurrentAmmo;
     public bool IsReloading;
+    public bool IsContinuouslyFiring;
 
     private float nextFireTime;
     private float reloadAccumulator;
@@ -35,7 +36,16 @@ public class PrimaryGun : MonoBehaviour
 
     private void OnEnable()
     {
-        input.FirePressed += Fire;
+        if (Weapon.AutomaticFiring) 
+        {
+            input.FirePressed += StartSustainedFire;
+            input.FireReleased += EndSustainedFire;
+        }
+        else
+        {
+            input.FireReleased += Fire;
+        }
+        
     }
 
     private void Start()
@@ -43,6 +53,8 @@ public class PrimaryGun : MonoBehaviour
         if (Weapon != null)
         {
             CurrentAmmo = Weapon.AmmoCapacity;
+            if (Weapon.FireSpeed == 0) {Weapon.FireSpeed = 1;}
+            nextFireTime = 1/Weapon.FireSpeed;
         }
         else
         {
@@ -56,25 +68,28 @@ public class PrimaryGun : MonoBehaviour
     private void Update()
     {
         if (Weapon == null) return;
+        if (IsContinuouslyFiring) Fire();
     }
 
     private void Fire()
     {
-        if (CurrentAmmo <= 0 || Time.time < nextFireTime)
+        if (CurrentAmmo <= 0 || nextFireTime < 1/Weapon.FireSpeed)
         {
             AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
             return;
         }
+        nextFireTime = 0;
+
+        nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
 
         /*
         Vector2 mouseScreenPosition = InputManager.Instance.PointerScreenPosition;
         float distanceToCamera = FirePoint.position.z - Camera.main.transform.position.z;
         targetPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPosition.x, mouseScreenPosition.y, distanceToCamera));
-
-        nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
         Vector2 aimDir = ((Vector2)((Vector3)targetPos - FirePoint.position)).normalized;
         if (aimDir == Vector2.zero) aimDir = Vector2.right;
         */
+
 
         Vector2 aimDir = -(armRotatePoint.position - FirePoint.position).normalized;
 
@@ -91,6 +106,16 @@ public class PrimaryGun : MonoBehaviour
         ApplyRecoil(-aimDir);
 
         StartReload();
+    }
+
+    private void StartSustainedFire()
+    {
+        IsContinuouslyFiring = true;
+    }
+
+    private void EndSustainedFire()
+    {
+        IsContinuouslyFiring = false;
     }
 
     private Vector2 GetShotDirection(Vector2 aimDir, int index, int count)
