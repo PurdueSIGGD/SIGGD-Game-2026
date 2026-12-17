@@ -30,6 +30,14 @@ public class Bullet : MonoBehaviour
 
     public bool DestroyOnHit { get; set; } = true;
 
+    private FMOD.Studio.EventInstance bombTickLoop;
+
+    // pooled bullets are deactivated when released, so stop the tick here
+    private void OnDisable()
+    {
+        AudioManager.StopLoop(ref bombTickLoop);
+    }
+
     private void Awake()
     {
         bulletRB = gameObject.GetComponent<Rigidbody2D>();
@@ -119,6 +127,7 @@ public class Bullet : MonoBehaviour
             if (isExplosive)
             {
                 // call some sort of blow up function eventually when that gets made
+                AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_BombExplode, transform.position);
             }
 
             ProjectileManager.Instance.ProjectilePool.Release(gameObject);
@@ -140,6 +149,13 @@ public class Bullet : MonoBehaviour
         hasHit = false;
 
         gameObject.transform.position = firePoint.position;
+
+        // explosive projectiles (boss bombs) tick until they blow up
+        AudioManager.StopLoop(ref bombTickLoop);
+        if (isExplosive)
+        {
+            bombTickLoop = AudioManager.StartLoop(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_BombTick, transform.position);
+        }
 
         // set bullet sprite
         bulletSR.sprite = projectileScriptableObject.ProjectileSprite;
@@ -207,6 +223,11 @@ public class Bullet : MonoBehaviour
         if (DestroyOnHit)
         {
             hasHit = true;
+
+            if (isExplosive)
+            {
+                AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_BombExplode, transform.position);
+            }
 
             ProjectileManager.Instance.ProjectilePool.Release(gameObject);
         }

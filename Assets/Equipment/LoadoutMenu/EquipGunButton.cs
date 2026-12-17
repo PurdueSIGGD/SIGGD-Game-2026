@@ -50,6 +50,7 @@ public class EquipGunButton : MonoBehaviour
 
     public void Equip()
     {
+        AudioManager.PlayOneShot(AudioEvents.Sound_Effects.GUI.General.UI_Click);
         Bind();
         if (bound == null)
         {

@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using UnityEngine;
 
 namespace PlayerSystem
@@ -16,6 +17,13 @@ namespace PlayerSystem
         private int launchStep = 0;
         private bool hadLastInput = false;
         private float cooldown = 0f;
+
+        [Tooltip("Collisions slower than this (relative speed) make no impact sound.")]
+        [SerializeField] private float impactSoundMinSpeed = 2f;
+
+        // looping sound instances
+        private EventInstance jetpackIdleLoop;
+        private EventInstance brakingLoop;
 
         // Variables needed initialized in Awake
         void Awake()
@@ -41,10 +49,13 @@ namespace PlayerSystem
             if (input.WasBrakePressedThisFrame)
             {
                 Brake();
+                AudioManager.StopLoop(ref brakingLoop);
+                brakingLoop = AudioManager.StartLoop(AudioEvents.Sound_Effects.Player.Movement.Jetpack.Braking, transform.position);
             }
             if (input.WasBrakeReleasedThisFrame)
             {
                 launchStep = 8;
+                AudioManager.StopLoop(ref brakingLoop);
             }
             stopHeld = input.IsBrakeHeld;
 
@@ -60,6 +71,22 @@ namespace PlayerSystem
         {
             hadLastInput = false;
             currentInputVector = Vector2.zero;
+            StopMovementLoops();
+        }
+
+        private void StopMovementLoops()
+        {
+            AudioManager.StopLoop(ref jetpackIdleLoop);
+            AudioManager.StopLoop(ref brakingLoop);
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (collision.relativeVelocity.magnitude >= impactSoundMinSpeed)
+            {
+                AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Movement.Collisions.Impact_Sound,
+                    collision.contactCount > 0 ? (Vector3)collision.GetContact(0).point : transform.position);
+            }
         }
 
         private void FixedUpdate()
@@ -108,6 +135,9 @@ namespace PlayerSystem
                 {
                     // player started input movement, play jetpack starting sfx
                     AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Movement.Jetpack.Jetpack_Start);
+                    // keep the jetpack humming while input is held
+                    AudioManager.StopLoop(ref jetpackIdleLoop);
+                    jetpackIdleLoop = AudioManager.StartLoop(AudioEvents.Sound_Effects.Player.Movement.Jetpack.Jetpack_Idle, transform.position);
                 }
             }
             else if (velocity.sqrMagnitude > 0.0001f)
@@ -115,12 +145,13 @@ namespace PlayerSystem
                 float maxStopForce = velocity.magnitude * rb.mass / Time.fixedDeltaTime;
                 float backForce = Mathf.Min(stats.Deceleration * rb.mass, maxStopForce);
                 rb.AddForce(-velocity.normalized * backForce);
+            }
 
-                if (hadLastInput)
-                {
-                    // player stopped input movement, play jetpack ending sfx
-                    AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Movement.Jetpack.Jetpack_End);
-                }
+            if (!hasInput && hadLastInput)
+            {
+                // player stopped input movement, play jetpack ending sfx
+                AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Movement.Jetpack.Jetpack_End);
+                AudioManager.StopLoop(ref jetpackIdleLoop);
             }
             hadLastInput = hasInput;
 
@@ -165,6 +196,8 @@ namespace PlayerSystem
             storedSpeed = 0f;
             stopHeld = false;
             currentInputVector = Vector2.zero;
+            hadLastInput = false;
+            StopMovementLoops();
             input.DisableInput();
         }
 

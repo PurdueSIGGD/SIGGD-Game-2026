@@ -14,7 +14,8 @@ public class BossAttackBomb : BossAttack
     private System.Random rng = new System.Random();
     override public async void Shoot(GameObject bossObject, Vector3 position)
     {
-        
+        AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Attacks.Boss_1_SpawnBomb);
+
         Player[] players = PlayerRegistry.Players;
         Player target = GameObject.FindAnyObjectByType<Player>();
 

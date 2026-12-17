@@ -43,6 +43,8 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     {
         // in case you think damage is broken because its not updating live in the inspector. click on something else then click back on boss to see the update
 
+        if (IsAlive) AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Boss_1.Boss_1_Hurt);
+
         CurrentHealth -= context.DamageAmount;
         OnBossTakeDamage?.Invoke(context);
 
