@@ -17,6 +17,7 @@ public class Bullet : MonoBehaviour
     private PolygonCollider2D bulletCollider;
     private float velocity;
     private SplineContainer splineContainer;
+    private float splineScale = 1f;
     private float bulletRotation;
 
     private bool hasHit = false; // track if bullet has hit something yet
@@ -49,7 +50,7 @@ public class Bullet : MonoBehaviour
     private void MoveAlongSpline()
     {
         Spline activeSpline = splineContainer.Splines[activeSplineIndex];
-        float splineLength = activeSpline.GetLength();
+        float splineLength = activeSpline.GetLength() * splineScale;
 
         // if the spline has no length then dont move the bullet
         if (splineLength <= 0)
@@ -67,7 +68,7 @@ public class Bullet : MonoBehaviour
         {
             float overflowProgress = splineProgress - 1;
 
-            Vector3 localEndPos = activeSpline.EvaluatePosition(1);
+            Vector3 localEndPos = (Vector3)activeSpline.EvaluatePosition(1) * splineScale;
             Vector3 rotatedEndPos = rotationQuat * localEndPos;
 
             // if theres 1 spline
@@ -87,9 +88,14 @@ public class Bullet : MonoBehaviour
                     splineProgress = 0;
                     activeSplineIndex = 1;
                 }
-                // if we are on the second spline it should just loop so reset progress
+                // if we are on the second spline, repeat it from where it ended. The second spline is drawn
+                // continuing from the first, so it starts away from the origin: move the anchor by its own
+                // start-to-end distance instead of its end position. A closed spline ends where it starts, so it
+                // loops in place.
                 else
                 {
+                    Vector3 localStartPos = (Vector3)activeSpline.EvaluatePosition(0) * splineScale;
+                    curAnchorPosition += rotationQuat * (localEndPos - localStartPos);
                     splineProgress = 0;
                 }
             }
@@ -100,7 +106,7 @@ public class Bullet : MonoBehaviour
 
         // moving object along spline
         // get local position
-        Vector3 localPos = activeSpline.EvaluatePosition(splineProgress);
+        Vector3 localPos = (Vector3)activeSpline.EvaluatePosition(splineProgress) * splineScale;
         Vector3 localTan = activeSpline.EvaluateTangent(splineProgress);
 
         // rotate it in the correct direction
@@ -181,6 +187,7 @@ public class Bullet : MonoBehaviour
         if (projectileScriptableObject.HasSpline)
         {
             splineContainer = projectileScriptableObject.SplineContainer;
+            splineScale = projectileScriptableObject.SplineScale;
         }
         else
         {

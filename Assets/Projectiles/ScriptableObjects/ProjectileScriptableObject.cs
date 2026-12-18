@@ -26,6 +26,8 @@ public class ProjectileScriptableObject : ScriptableObject
     // Spline stuff
     public bool HasSpline;
     public SplineContainer SplineContainer;  // The holder of the spline that bullet script will use to trace the bullet pattern
+    [Tooltip("Multiplies the size of the spline pattern in world units. Velocity stays the bullet's real speed along the scaled path.")]
+    [Min(0.01f)] public float SplineScale = 1f;
 
     // everything from here downward used the sprite assigned to generate a polygoncollider so that only one collider has to be made and then the sprite and collider are just applied 
     public List<Vector2[]> PhysicsPaths = new List<Vector2[]>();

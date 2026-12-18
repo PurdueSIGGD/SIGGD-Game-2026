@@ -20,6 +20,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 14395c5d1b93b89458b5154665743659, type: 2}
   - {fileID: 11400000, guid: 2395c942a4847c94db17f10bc478118c, type: 2}
   - {fileID: 11400000, guid: 87fe9e38d1ac5964fae79689b4a7350d, type: 2}
+  - {fileID: 11400000, guid: 24c9e9c7d9b4403b9b6f49c2e4ffb46c, type: 2}
+  - {fileID: 11400000, guid: ef894d662ab9476fbba293ad2b61def5, type: 2}
+  - {fileID: 11400000, guid: 6f8826635cd8455ca950e74ed5e4375f, type: 2}
+  - {fileID: 11400000, guid: 670b1fbf156c435ba9903a0e96234b8b, type: 2}
+  - {fileID: 11400000, guid: 85733c482c1d4214b261cc2a94849b2d, type: 2}
+  - {fileID: 11400000, guid: f768fa748ccd4b5783095c183a124ffa, type: 2}
+  - {fileID: 11400000, guid: 784687e5275b437bb9388267575a7d47, type: 2}
+  - {fileID: 11400000, guid: 44115bcb937d43d0b74db38290363a2b, type: 2}
+  - {fileID: 11400000, guid: 457fcefc48ee415c968e72dabd7e552a, type: 2}
+  - {fileID: 11400000, guid: d485c53b0a4140c593acffbdecb04d94, type: 2}
+  - {fileID: 11400000, guid: 5bc4d390d0a149b6a17c7b661ffb0f25, type: 2}
+  - {fileID: 11400000, guid: e6e32a787bde41c98da47b18f2160759, type: 2}
+  - {fileID: 11400000, guid: 331d0f6c3a11421db71187c8e6e5fedf, type: 2}
+  - {fileID: 11400000, guid: 6bd1953f070542b983f00d02f532413d, type: 2}
+  - {fileID: 11400000, guid: 9283e47893b7411abee9d3bf1558912e, type: 2}
+  - {fileID: 11400000, guid: 06258ae9daa646ad8c96305fdb44b93a, type: 2}
+  - {fileID: 11400000, guid: b76a805ccd8648dcaef813f3756917ae, type: 2}
+  - {fileID: 11400000, guid: 08d393c057644f7a94cac3cd23134878, type: 2}
+  - {fileID: 11400000, guid: d1fd96a7222a48e39b57c78ae692840b, type: 2}
+  - {fileID: 11400000, guid: 3b5de505153d46d1aedd7f6cd7092f42, type: 2}
+  - {fileID: 11400000, guid: 6fb21eedb62945cd997296bec409243f, type: 2}
   BossSoundTrack:
     Guid:
       Data1: 850758060
