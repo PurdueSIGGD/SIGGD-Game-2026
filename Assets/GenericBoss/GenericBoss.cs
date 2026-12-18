@@ -24,13 +24,13 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     [ShowInInspector, ReadOnly] public float MaxHealth { get; private set; }
     [ShowInInspector, ReadOnly] public bool IsAlive { get; private set; } = true;
 
-    [SerializeField] private int bossSectionsCount;
+    [SerializeField] public int bossSectionsCount;
     [SerializeField] private BossSection bossSectionPrefab;
     [SerializeField] private float xOffset;
     [SerializeField] private float yOffset;
     [SerializeField] private List<BossSection> sectionList = new();
     [SerializeField] private List<BossFirePoint> firePointList = new();
-    private Vector2 sectionSize; // stored at x, y
+    public Vector2 sectionSize; // stored at x, y
     [SerializeField] private int maxAttacksPerSection; // Only Valid 0-(num of fire points per section) (don't choose 0; boss won't attack)
 
     [SerializeField] private float playerCooldown;

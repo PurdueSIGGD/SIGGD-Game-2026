@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Bits: 513
   BulletLayerSelector:
     serializedVersion: 2
-    m_Bits: 0
-  BulletLayer: -2147483648
+    m_Bits: 8192
+  BulletLayer: 13
   HasSpline: 0
   SplineContainer: {fileID: 0}
