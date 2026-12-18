@@ -22,9 +22,13 @@ public class PlayerAiming : MonoBehaviour
 
     [SerializeField] private Camera playerCamera;
 
+    [Tooltip("Gun whose fire point should line up with the cursor. Leave empty to find one on this object or its children.")]
+    [SerializeField] private PrimaryGun gun;
+
     void Awake()
     {
         input = GetComponentInParent<PlayerInputHandler>();
+        if (gun == null) gun = GetComponentInChildren<PrimaryGun>();
     }
 
     void LateUpdate()
@@ -39,7 +43,28 @@ public class PlayerAiming : MonoBehaviour
         // Rotate in the parent's space so the arm stays correct while the body is flipped.
         AimDirection = transform.parent.InverseTransformDirection(direction);
 
-        float angle = Mathf.Atan2(AimDirection.y, AimDirection.x) * Mathf.Rad2Deg + spriteAngleOffset;
-        transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        float aimAngle = Mathf.Atan2(AimDirection.y, AimDirection.x) * Mathf.Rad2Deg;
+
+        if (TryGetFirePointAngle(out float firePointAngle))
+        {
+            transform.localRotation = Quaternion.Euler(0f, 0f, aimAngle - firePointAngle);
+            return;
+        }
+
+        transform.localRotation = Quaternion.Euler(0f, 0f, aimAngle + spriteAngleOffset);
+    }
+
+    private bool TryGetFirePointAngle(out float angle)
+    {
+        angle = 0f;
+        if (gun == null || gun.FirePoint == null || gun.FirePoint == transform) return false;
+
+        Vector3 offset = transform.parent.InverseTransformPoint(gun.FirePoint.position) - transform.localPosition;
+        // undo the arm's current rotation so the result doesn't depend on last frame's aim
+        offset = Quaternion.Inverse(transform.localRotation) * offset;
+
+        if (((Vector2)offset).sqrMagnitude < 0.0001f) return false;
+        angle = Mathf.Atan2(offset.y, offset.x) * Mathf.Rad2Deg;
+        return true;
     }
 }

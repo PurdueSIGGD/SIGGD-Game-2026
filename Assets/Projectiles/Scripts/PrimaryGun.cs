@@ -20,6 +20,7 @@ public class PrimaryGun : MonoBehaviour
     public bool IsContinuouslyFiring;
 
     private float nextFireTime;
+    private bool playedEmptySound;
     private float reloadAccumulator;
     private Coroutine reloadRoutine;
     private PlayerInputHandler input;
@@ -54,7 +55,7 @@ public class PrimaryGun : MonoBehaviour
         {
             CurrentAmmo = Weapon.AmmoCapacity;
             if (Weapon.FireSpeed == 0) {Weapon.FireSpeed = 1;}
-            nextFireTime = 1/Weapon.FireSpeed;
+            nextFireTime = 0f; // ready to fire right away
         }
         else
         {
@@ -73,12 +74,20 @@ public class PrimaryGun : MonoBehaviour
 
     private void Fire()
     {
-        if (CurrentAmmo <= 0 || nextFireTime < 1/Weapon.FireSpeed)
+        if (CurrentAmmo <= 0)
         {
-            AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
+            if (!playedEmptySound)
+            {
+                AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
+                playedEmptySound = IsContinuouslyFiring;
+            }
             return;
         }
-        nextFireTime = 0;
+
+        if (Time.time < nextFireTime)
+        {
+            return;
+        }
 
         nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
 
@@ -111,6 +120,7 @@ public class PrimaryGun : MonoBehaviour
     private void StartSustainedFire()
     {
         IsContinuouslyFiring = true;
+        playedEmptySound = false;
     }
 
     private void EndSustainedFire()

@@ -208,7 +208,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7680011871215750500}
-  - component: {fileID: 8496206215030308866}
   m_Layer: 0
   m_Name: Arm Rotate Point
   m_TagString: Untagged
@@ -232,20 +231,6 @@ Transform:
   - {fileID: 1125597714930001792}
   m_Father: {fileID: 3842481533645907128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8496206215030308866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056709172263124307}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc98ecdc4b8de6548aa5ca639de73c72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RotateArmToMouse
-  angleOffset: 180
-  playerCamera: {fileID: 0}
 --- !u!1 &5651614023749238947
 GameObject:
   m_ObjectHideFlags: 0
@@ -408,6 +393,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   stats: {fileID: 11400000, guid: 6119088f7668fa141870c6fb0b1e5960, type: 2}
   rb: {fileID: 3380938587474817520}
+  impactSoundMinSpeed: 2
 --- !u!212 &6395204138503855043
 SpriteRenderer:
   serializedVersion: 2
@@ -522,7 +508,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 6119088f7668fa141870c6fb0b1e5960, type: 2}
   layersToIgnore:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 5376
 --- !u!61 &891077233689310710
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -697,6 +683,7 @@ MonoBehaviour:
   PlayerBody: {fileID: 3380938587474817520}
   CurrentAmmo: 0
   IsReloading: 0
+  IsContinuouslyFiring: 0
 --- !u!114 &1411501873943394296
 MonoBehaviour:
   m_ObjectHideFlags: 0
