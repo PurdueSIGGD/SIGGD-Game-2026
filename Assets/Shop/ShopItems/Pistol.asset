@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbfbb64bc4de12f48b90eaba34ba1b39, type: 3}
+  m_Name: Pistol
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItem
+  displayName: Pistol
+  icon: {fileID: 2179712794113140140, guid: 9b1f2f674806efd4c9fd4b73a057299a, type: 3}
+  price: 10
+  slot: 0
+  weapon: {fileID: 11400000, guid: ee76a40422a9b784d9b2d515118fc4bf, type: 2}
+  tool: {fileID: 0}
+  toolPrefab: {fileID: 0}
+  passive: {fileID: 0}
+  description: 

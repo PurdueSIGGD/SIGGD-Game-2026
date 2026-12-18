@@ -1,6 +1,7 @@
 using PlayerSystem;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 // this script should be attatched to the player object! - ryan :P
 
@@ -39,16 +40,22 @@ public class PrimaryGun : MonoBehaviour
 
     private void OnEnable()
     {
-        if (Weapon.AutomaticFiring) 
-        {
-            input.FirePressed += StartSustainedFire;
-            input.FireReleased += EndSustainedFire;
-        }
-        else
-        {
-            input.FireReleased += Fire;
-        }
-        
+        // Always listen to both; the current weapon decides what a press does.
+        // That way swapping between automatic and single-shot guns (shop, loadout menu) keeps working.
+        input.FirePressed += OnFirePressed;
+        input.FireReleased += OnFireReleased;
+    }
+
+    private void OnFirePressed()
+    {
+        if (Weapon != null && Weapon.AutomaticFiring) StartSustainedFire();
+    }
+
+    private void OnFireReleased()
+    {
+        if (Weapon == null) return;
+        if (Weapon.AutomaticFiring) EndSustainedFire();
+        else Fire();
     }
 
     private void Start()
@@ -236,7 +243,9 @@ public class PrimaryGun : MonoBehaviour
 
     private void OnDisable()
     {
-        input.FirePressed -= Fire;
+        input.FirePressed -= OnFirePressed;
+        input.FireReleased -= OnFireReleased;
+        IsContinuouslyFiring = false;
         IsReloading = false;
         reloadAccumulator = 0f;
         reloadRoutine = null;

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbfbb64bc4de12f48b90eaba34ba1b39, type: 3}
+  m_Name: Improved Thrusters
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItem
+  displayName: Improved Thrusters
+  icon: {fileID: 21300000, guid: 8694fe31914d27b4e83e3a28cc107e30, type: 3}
+  price: 10
+  slot: 2
+  weapon: {fileID: 0}
+  tool: {fileID: 0}
+  toolPrefab: {fileID: 0}
+  passive: {fileID: 11400000, guid: 8ef46a57f5d00804bbfd6a9cce70f066, type: 2}
+  description: 

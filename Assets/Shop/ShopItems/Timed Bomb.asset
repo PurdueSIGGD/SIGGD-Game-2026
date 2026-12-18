@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbfbb64bc4de12f48b90eaba34ba1b39, type: 3}
+  m_Name: Timed Bomb
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItem
+  displayName: Timed Bomb
+  icon: {fileID: 3989117881522060417, guid: 420b4b4985a0fdc4eabd39c73af452f9, type: 3}
+  price: 10
+  slot: 1
+  weapon: {fileID: 0}
+  tool: {fileID: 11400000, guid: d9ff9d73dc74160e2a7c9bfa8ccef1f7, type: 2}
+  toolPrefab: {fileID: 0}
+  passive: {fileID: 0}
+  description: 

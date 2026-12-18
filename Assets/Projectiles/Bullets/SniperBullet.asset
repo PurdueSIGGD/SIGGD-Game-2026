@@ -15,7 +15,7 @@ MonoBehaviour:
   IsExplosive: 0
   Damage: 10
   Lifetime: 30
-  Velocity: 50
+  Velocity: 100
   SpriteAngleOffset: 0
   ProjectileSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   ProjectileColor:
@@ -31,3 +31,4 @@ MonoBehaviour:
   BulletLayer: -2147483648
   HasSpline: 0
   SplineContainer: {fileID: 0}
+  SplineScale: 1
