@@ -15,6 +15,8 @@ public class PrimaryGun : MonoBehaviour
 
     public Rigidbody2D PlayerBody;
 
+    public event UnityAction Fired;
+
     public int CurrentAmmo;
     public bool IsReloading;
     public bool IsContinuouslyFiring;
@@ -113,6 +115,7 @@ public class PrimaryGun : MonoBehaviour
         }
         CurrentAmmo--;
         ApplyRecoil(-aimDir);
+        Fired?.Invoke();
 
         StartReload();
     }
@@ -213,12 +216,13 @@ public class PrimaryGun : MonoBehaviour
 
             WeaponPrefabTransformHolder holder = curWeaponVisual.GetComponent<WeaponPrefabTransformHolder>();
 
-            // put weapon in right position in hand
-            Vector3 offset = holder.Holdpoint.position - curWeaponVisual.transform.position;
-            curWeaponVisual.transform.position = weaponHolderTransform.position - offset;
-
-            // rotate weapon
+            // parent first (keeping world scale), so the rotation below is relative to the hand
+            // and does not depend on where the arm happens to be aimed when the weapon is equipped
+            curWeaponVisual.transform.SetParent(weaponHolderTransform, true);
             curWeaponVisual.transform.localRotation = Quaternion.Euler(0, 0, Weapon.WeaponVisualRotationOffset);
+
+            // put weapon's hold point in the hand
+            curWeaponVisual.transform.position += weaponHolderTransform.position - holder.Holdpoint.position;
 
             FirePoint = holder.Firepoint;
 
@@ -227,8 +231,6 @@ public class PrimaryGun : MonoBehaviour
             {
                 FirePoint = weaponHolderTransform;
             }
-
-            curWeaponVisual.transform.SetParent(weaponHolderTransform, true);
         }
     }
 
