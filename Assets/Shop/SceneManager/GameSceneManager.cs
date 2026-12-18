@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class GameSceneManager : SerializedMonoBehaviour
 {
-    public enum gameScenes {
+    public enum GameScenes {
         MainMenu,
         BossOne,
         BossTwo,
@@ -33,15 +33,16 @@ public class GameSceneManager : SerializedMonoBehaviour
     }
 
 
-    [OdinSerialize] Dictionary<gameScenes, SceneInfo> sceneList;
+    [OdinSerialize] Dictionary<GameScenes, SceneInfo> sceneList;
 
 
 
-    public void LoadScene(gameScenes sceneType) 
+    public void LoadScene(GameScenes sceneType) 
     {
         if (sceneList.TryGetValue(sceneType, out SceneInfo scene))
         {
             SceneManager.LoadScene(scene.SceneName);
+            PlaySceneMusic(sceneType);
         }
         else
         {
@@ -49,6 +50,17 @@ public class GameSceneManager : SerializedMonoBehaviour
         }
     }
 
-    
-    
+    // Boss scenes start their own track from GenericBoss (BossData.BossSoundTrack).
+    private void PlaySceneMusic(GameScenes sceneType)
+    {
+        switch (sceneType)
+        {
+            case GameScenes.MainMenu:
+                AudioManager.PlayTrack(AudioEvents.Music.Misc_Music.MainMenu_Music);
+                break;
+            case GameScenes.Shop:
+                AudioManager.PlayTrack(AudioEvents.Music.Misc_Music.Shop_Music);
+                break;
+        }
+    }
 }

@@ -20,6 +20,7 @@ MonoBehaviour:
   Offset: 5
   Recoil: 5
   AmmoCapacity: 50
-  FireSpeed: 1000
+  FireSpeed: 3
+  AutomaticFiring: 0
   WeaponVisualPrefab: {fileID: 3419575299417558390, guid: 60f73b4ec213d5748a5979e75f163767, type: 3}
   WeaponVisualRotationOffset: 0
