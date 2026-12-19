@@ -12,7 +12,7 @@ using UnityEngine.UI;
 public class MainMenuController : MonoBehaviour
 {
     [Header("Scene to load when Play is pressed")]
-    [SerializeField] private string playSceneName = "MasterScene";
+    [SerializeField] private string playSceneName = "Shop";
 
     [Header("Menu items (Play, Settings, Quit)")]
     [SerializeField] private Button[] buttons;

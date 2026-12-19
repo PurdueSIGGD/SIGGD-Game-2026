@@ -35,6 +35,15 @@ public class BossSection : MonoBehaviour, IDamageable
         return pointsInUse;
     }
 
+    // pass player contact up to the boss, which resolves it based on the player's velocity
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (bossScript != null)
+        {
+            bossScript.HandleCollision(collision);
+        }
+    }
+
     // pass damage context up to boss head to get boss to take damage
     public void TakeDamage(DamageContext context)
     {

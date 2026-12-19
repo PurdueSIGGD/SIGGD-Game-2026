@@ -35,6 +35,40 @@ namespace PlayerSystem
         public float MaxVelocity => maxVelocity;
         public float Impulse => impulse;
 
+        [Header("Velocity States")]
+        [SerializeField, Range(0.5f, 1f), Tooltip("Fraction of maxVelocity at which the player counts as at terminal velocity.")]
+        private float terminalVelocityThreshold = 0.97f;
+
+        public float TerminalVelocityThreshold => terminalVelocityThreshold;
+
+        /// <summary>At or above softVelocity.</summary>
+        public bool IsEscapeVelocity(float speed) => speed >= softVelocity;
+
+        /// <summary>At (or within terminalVelocityThreshold of) maxVelocity.</summary>
+        public bool IsTerminalVelocity(float speed) => speed >= maxVelocity * terminalVelocityThreshold;
+
+        [Header("Boss Contact")]
+        [SerializeField, Tooltip("Damage the player takes when touching the boss below escape velocity.")]
+        private float bossContactDamage = 1f;
+
+        [SerializeField, Tooltip("Speed the player is knocked away at after touching the boss. Ramming bounces are never slower than this.")]
+        private float bossBounceSpeed = 35f;
+
+        [SerializeField, Tooltip("Seconds after touching the boss during which movement input and braking are ignored, so the knockback can't be cancelled.")]
+        private float bossKnockbackTime = 0.3f;
+
+        [SerializeField, Tooltip("Damage dealt to the boss when ramming it at escape velocity.")]
+        private float bossRamDamage = 10f;
+
+        [SerializeField, Tooltip("Speed lost when ramming the boss at escape velocity, in units per second.")]
+        private float bossRamSpeedLoss = 30f;
+
+        public float BossContactDamage => bossContactDamage;
+        public float BossBounceSpeed => bossBounceSpeed;
+        public float BossKnockbackTime => bossKnockbackTime;
+        public float BossRamDamage => bossRamDamage;
+        public float BossRamSpeedLoss => bossRamSpeedLoss;
+
         [Header("Health")]
         [SerializeField, Tooltip("Health the player starts with.")]
         private float maxHealth = 3f;

@@ -2880,7 +2880,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9044058e34e6c4a478589958943e6c20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  playSceneName: MasterScene
+  playSceneName: Shop
   buttons:
   - {fileID: 983861961}
   - {fileID: 1556577056}
@@ -2977,12 +2977,12 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1378335610}
   - {fileID: 359585304}
   - {fileID: 1505741733}
   - {fileID: 624272221}
   - {fileID: 152339484}
   - {fileID: 1441375129}
+  - {fileID: 1378335610}
   - {fileID: 532879607}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

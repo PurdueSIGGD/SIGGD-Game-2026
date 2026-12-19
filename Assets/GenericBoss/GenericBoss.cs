@@ -35,6 +35,9 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
 
     [SerializeField] private float playerCooldown;
 
+    private float playerHitCooldown = 0.15f;
+    private readonly Dictionary<Player, float> lastPlayerHitTime = new();
+
     /// <summary>
     /// Applies damage done to boss and updates related parts (i.e. health, phase, death)
     /// </summary>
@@ -94,6 +97,23 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
     }
 
     private void OnCollisionEnter2D(Collision2D collision) {
+        HandleCollision(collision);
+    }
+
+    /// <summary>
+    /// Resolves something hitting the boss. Called for the boss's own collider and, through
+    /// BossSection, for each section's collider. Players are handled by HandlePlayerContact;
+    /// anything else that hits the boss's own collider fast enough damages it.
+    /// </summary>
+    public void HandleCollision(Collision2D collision) {
+        Player player = collision.collider.GetComponentInParent<Player>();
+        if (player != null) {
+            HandlePlayerContact(player, collision);
+            return;
+        }
+        // Non-player hits on sections keep their old behaviour (no damage).
+        if (collision.otherCollider.gameObject != gameObject) return;
+
         float impactSpeed = collision.relativeVelocity.magnitude;
 
         if (impactSpeed > bossData.SpeedDamageThreshold) {
@@ -104,6 +124,63 @@ public class GenericBoss : Singleton<GenericBoss>, IDamageable
                 Victim = gameObject
             });
         }
+    }
+
+    /// <summary>
+    /// Player contact, based on the player's speed at impact:
+    ///  - below escape velocity (softVelocity): the player takes damage and is knocked away.
+    ///  - at escape velocity: the boss takes damage, the player bounces off and loses some speed.
+    ///  - at terminal velocity (maxVelocity): the boss dies instantly.
+    /// Tuning values live in the player's PlayerData (Velocity States and Boss Contact).
+    /// </summary>
+    private void HandlePlayerContact(Player player, Collision2D collision) {
+        if (!IsAlive || player.Health == null || !player.Health.IsAlive) return;
+        PlayerController controller = player.Controller;
+        PlayerData stats = controller != null ? controller.Stats : null;
+        if (stats == null) return;
+
+        if (lastPlayerHitTime.TryGetValue(player, out float lastHit) && Time.time - lastHit < playerHitCooldown) return;
+        lastPlayerHitTime[player] = Time.time;
+
+        // In the boss's callback the contact normal points toward the boss, so flip it.
+        Vector2 away = collision.contactCount > 0
+            ? -collision.GetContact(0).normal
+            : ((Vector2)player.transform.position - (Vector2)collision.otherCollider.bounds.center).normalized;
+
+        Vector2 impactVelocity = controller.PreStepVelocity;
+        if (collision.relativeVelocity.sqrMagnitude > impactVelocity.sqrMagnitude) impactVelocity = collision.relativeVelocity;
+        if (Vector2.Dot(impactVelocity, away) > 0f) impactVelocity = -impactVelocity; // point it into the boss
+        float speed = impactVelocity.magnitude;
+
+        string outcome;
+        if (stats.IsTerminalVelocity(speed)) {
+            // Instant kill: the player keeps their speed.
+            TakeDamage(new DamageContext(Mathf.Max(CurrentHealth, 0f), player.gameObject, gameObject));
+            controller.ApplyKnockback(BounceDirection(impactVelocity, away) * speed, stats.BossKnockbackTime);
+            outcome = "terminal: boss killed";
+        }
+        else if (stats.IsEscapeVelocity(speed)) {
+            TakeDamage(new DamageContext(stats.BossRamDamage, player.gameObject, gameObject));
+            float bounceSpeed = Mathf.Max(speed - stats.BossRamSpeedLoss, stats.BossBounceSpeed);
+            controller.ApplyKnockback(BounceDirection(impactVelocity, away) * bounceSpeed, stats.BossKnockbackTime);
+            outcome = $"escape: boss took {stats.BossRamDamage}, bounce {bounceSpeed:0.#}";
+        }
+        else {
+            player.Health.TakeDamage(new DamageContext(stats.BossContactDamage, gameObject, player.gameObject));
+            if (player.Health.IsAlive) controller.ApplyKnockback(away * stats.BossBounceSpeed, stats.BossKnockbackTime);
+            outcome = player.Health.IsAlive ? "slow: player hurt, knocked back" : "slow: player died";
+        }
+
+        if (DebugSettings.Instance != null && DebugSettings.Instance.EnableDebugMode) {
+            Debug.Log($"[GenericBoss] player hit at speed {speed:0.#} -> {outcome}", this);
+        }
+    }
+
+    // Reflect off the boss surface, making sure the result points away from it.
+    private static Vector2 BounceDirection(Vector2 impactVelocity, Vector2 away) {
+        Vector2 dir = Vector2.Reflect(impactVelocity, away).normalized;
+        if (Vector2.Dot(dir, away) < 0.2f) dir = (dir + away).normalized;
+        return dir == Vector2.zero ? away : dir;
     }
 
     void Start()

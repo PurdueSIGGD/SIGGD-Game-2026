@@ -17,6 +17,15 @@ namespace PlayerSystem
         private int launchStep = 0;
         private bool hadLastInput = false;
         private float cooldown = 0f;
+        private float knockbackTimer = 0f;
+
+        public PlayerData Stats => stats;
+
+        /// <summary>
+        /// Velocity at the start of the last FixedUpdate, before the physics step. Collision callbacks
+        /// run after the solver has already stopped the player, so use this for impact speed.
+        /// </summary>
+        public Vector2 PreStepVelocity { get; private set; }
 
         [Tooltip("Collisions slower than this (relative speed) make no impact sound.")]
         [SerializeField] private float impactSoundMinSpeed = 2f;
@@ -91,8 +100,17 @@ namespace PlayerSystem
 
         private void FixedUpdate()
         {
+            PreStepVelocity = rb.linearVelocity;
+
             if (!playerHealth.IsAlive)
             {
+                return;
+            }
+
+            // While knocked back, movement input, braking and deceleration are ignored so the knockback carries.
+            if (knockbackTimer > 0f)
+            {
+                knockbackTimer -= Time.fixedDeltaTime;
                 return;
             }
 
@@ -161,6 +179,21 @@ namespace PlayerSystem
                 rb.linearVelocity = velocity.normalized * stats.MaxVelocity;
             }
 
+        }
+
+        /// <summary>
+        /// Sets the player's velocity and ignores movement input and braking for controlLockTime seconds.
+        /// </summary>
+        public void ApplyKnockback(Vector2 velocity, float controlLockTime)
+        {
+            if (velocity.sqrMagnitude > stats.MaxVelocity * stats.MaxVelocity)
+            {
+                velocity = velocity.normalized * stats.MaxVelocity;
+            }
+            rb.linearVelocity = velocity;
+            launchStep = 0;
+            storedSpeed = 0f;
+            knockbackTimer = controlLockTime;
         }
 
         /// <summary>

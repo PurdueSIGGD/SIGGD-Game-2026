@@ -74,15 +74,13 @@ public class ShopController : MonoBehaviour
     {
         if (card.item == null || loadouts.Length <= ShoppingPlayer || loadouts[ShoppingPlayer] == null) return;
         AudioManager.PlayOneShot(AudioEvents.Sound_Effects.GUI.General.UI_Click);
+    }
 
-        string who = "P" + (ShoppingPlayer + 1);
-        switch (loadouts[ShoppingPlayer].Click(card.item))
-        {
-            case PlayerLoadout.ClickResult.Bought:
-                ShowFeedback(who + " bought " + card.item.displayName + ".");
-                break;
-            case PlayerLoadout.ClickResult.Equipped:
-                ShowFeedback(who + " equipped " + card.item.displayName + ".");
+    private void OnReady()
+    {
+        AudioManager.PlayOneShot(AudioEvents.Sound_Effects.GUI.General.UI_Click);
+        readyButton.interactable = false;
+        SceneManager.LoadScene(nextSceneName);
     }
 
     private void RefreshAll()
@@ -94,19 +92,5 @@ public class ShopController : MonoBehaviour
         {
             strips[i].Refresh(loadouts[i], placeholderIcon);
         }
-    }
-
-    private void ShowFeedback(string message)
-    {
-        if (feedback == null) return;
-        if (feedbackRoutine != null) StopCoroutine(feedbackRoutine);
-        feedbackRoutine = StartCoroutine(FeedbackRoutine(message));
-    }
-
-    private IEnumerator FeedbackRoutine(string message)
-    {
-        feedback.text = message;
-        yield return new WaitForSeconds(2.5f);
-        feedback.text = "";
     }
 }
