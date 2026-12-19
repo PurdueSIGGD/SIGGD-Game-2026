@@ -13,7 +13,7 @@ public class PrimaryGun : MonoBehaviour
     [SerializeField] private Transform armRotatePoint;
     [SerializeField] private GameObject curWeaponVisual;
 
-    [SerializeField] private Rigidbody2D playerBody;
+    private Rigidbody2D playerBody;
 
     public int CurrentAmmo;
     public bool IsReloading;
@@ -23,12 +23,15 @@ public class PrimaryGun : MonoBehaviour
     private Coroutine reloadRoutine;
     private PlayerInputHandler input;
 
+    private PlayerStats playerStats;
+
     private void Awake()
     {
         if (FirePoint == null) FirePoint = transform;
 
         playerBody = GetComponentInParent<Rigidbody2D>();
         input = GetComponentInParent<PlayerInputHandler>();
+        playerStats = GetComponentInParent<PlayerStats>();
 
         weaponHolderTransform = gameObject.transform;
     }
@@ -163,7 +166,10 @@ public class PrimaryGun : MonoBehaviour
         IsReloading = false;
         reloadAccumulator = 0f;
 
-        Weapon = newWeapon;
+        // apply any passive effects that might exist onto the weapon and then equip and use that
+        playerStats.SetPrimaryWeaponData(newWeapon);
+
+        Weapon = playerStats.GetPrimaryWeaponData();
         CurrentAmmo = Weapon.AmmoCapacity;
 
         // spawn and update new weapon visual

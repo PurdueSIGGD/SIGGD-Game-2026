@@ -12,9 +12,12 @@ public class ToolUser : MonoBehaviour
 
     private PlayerInputHandler input;
 
+    private PlayerStats playerStats;
+
     void Awake()
     {
         input = GetComponentInParent<PlayerInputHandler>();
+        playerStats = GetComponentInParent<PlayerStats>();
 
         EquipTool(SecondaryToolObject);
     }
@@ -57,6 +60,12 @@ public class ToolUser : MonoBehaviour
         activeTool = Instantiate(newTool, transform);
 
         secondaryTool = activeTool.GetComponent<Tool>();
+
+        // send the current tool data into playerStats so any passive modifiers are applied properly
+        playerStats.SetToolData(secondaryTool.GetToolData());
+
+        // then override the new secondaryTool data with the updated data from playerStats
+        secondaryTool.SetToolData(playerStats.GetToolData());
 
         // might not actually be needed depends on if we make a "shooter for the misc"
         WeaponPrefabTransformHolder holder = GetComponent<WeaponPrefabTransformHolder>();

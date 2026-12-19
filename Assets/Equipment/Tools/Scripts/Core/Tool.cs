@@ -13,6 +13,17 @@ public abstract class Tool : MonoBehaviour
         OnUse();
     }
 
+    // getters and setters for tool data so that the Equip tool method can change it in accordance with what the current passive changes
+    public void SetToolData(ToolData newToolData)
+    {
+        data = newToolData;
+    }
+
+    public ToolData GetToolData()
+    {
+        return data;
+    }
+
     public virtual void UseAlt() {}
 
     protected abstract void OnUse();
