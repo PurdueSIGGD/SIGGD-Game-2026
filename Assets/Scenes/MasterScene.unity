@@ -1260,8 +1260,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1658557054136317653, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 3003562365620562569}
   m_SourcePrefab: {fileID: 100100000, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
+--- !u!1 &3003562365620562568 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1658557054136317653, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
+  m_PrefabInstance: {fileID: 3003562365620562567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3003562365620562569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3003562365620562568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ee10f5041f355840af73b8205478a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSystem.PlayerStats
+  basePlayerData: {fileID: 11400000, guid: 6119088f7668fa141870c6fb0b1e5960, type: 2}
+  baseWeaponData: {fileID: 0}
+  baseToolData: {fileID: 0}
+  curPassive: {fileID: 11400000, guid: 2276a268ee036c749bd2f604c631f88f, type: 2}
 --- !u!1001 &7371576495219768207
 PrefabInstance:
   m_ObjectHideFlags: 0

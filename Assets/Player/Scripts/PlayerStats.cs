@@ -23,12 +23,6 @@ namespace PlayerSystem
             if (basePlayerData != null) curPlayerData = Instantiate(basePlayerData);
             else Debug.LogError("Base player data missing from the PlayerStats script.");
 
-            // these two might not be needed as the set methods for tools and passives which instatinate the objects dont need to be called until the PrimaryGun and ToolUser script call them and set the intital gun/tool
-            if (baseWeaponData != null) curWeaponData = Instantiate(baseWeaponData);
-            else Debug.LogError("Base weapon data missing from the PlayerStats script.");
-            if (baseToolData != null) curToolData = Instantiate(baseToolData);
-            else Debug.LogError("Base tool data missing from the PlayerStats script.");
-
             // this call will happen in the shop/equip menu later on when we have those
             EquipPassive(curPassive);
         }
