@@ -191,9 +191,9 @@ namespace PlayerSystem
             EquipPassiveTool();
         }
 
-        // setter methods for the equip weapon and equip tool methods to call so that passives properly update with new weapons when the player equips new weapons
         /// <summary>
-        /// Updates the current PrimaryWeapon data in PlayerStats.cs and then updates the changes that the currently equipped passive had on the gun to the new gun
+        /// Updates the current PrimaryWeapon data in PlayerStats.cs and then updates the changes that the currently equipped passive had on the gun to the new gun.
+        /// Use this for when the players gun is changing and we need to reapply the current passive to the new gun
         /// </summary>
         /// <param name="newPrimaryWeapon"></param>
         public void SetPrimaryWeaponData(PrimaryWeapon newPrimaryWeapon)
@@ -207,13 +207,14 @@ namespace PlayerSystem
 
         /// <summary>
         /// Updates the current ToolData in the PlayerStats.cs then updates any chaanges that the currently equipped passive had on the tool to the new tool
+        /// Use this for when the players tool is changing and we need to reapply the current passive to the new tool
         /// </summary>
         /// <param name="newToolData"></param>
         public void SetToolData(ToolData newToolData)
         {
             baseToolData = newToolData;
 
-            EquipPassive(curPassive);
+            EquipPassiveTool();
         }
 
         /// <summary>
@@ -225,7 +226,7 @@ namespace PlayerSystem
             // probably not actually needed but its here ig
             basePlayerData = newPlayerData;
 
-            EquipPassive(curPassive);
+            EquipPassivePlayer();
         }
 
         /// <summary>

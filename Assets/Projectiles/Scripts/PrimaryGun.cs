@@ -13,7 +13,7 @@ public class PrimaryGun : MonoBehaviour
     [SerializeField] private Transform armRotatePoint;
     [SerializeField] private GameObject curWeaponVisual;
 
-    public Rigidbody2D PlayerBody;
+    [SerializeField] private Rigidbody2D playerBody;
 
     public int CurrentAmmo;
     public bool IsReloading;
@@ -26,8 +26,8 @@ public class PrimaryGun : MonoBehaviour
     private void Awake()
     {
         if (FirePoint == null) FirePoint = transform;
-        if (PlayerBody == null) PlayerBody = GetComponent<Rigidbody2D>();
 
+        playerBody = GetComponentInParent<Rigidbody2D>();
         input = GetComponentInParent<PlayerInputHandler>();
 
         weaponHolderTransform = gameObject.transform;
@@ -115,8 +115,8 @@ public class PrimaryGun : MonoBehaviour
 
     private void ApplyRecoil(Vector2 aimDir)
     {
-        if (PlayerBody == null || Weapon.Recoil <= 0f) return;
-        PlayerBody.AddForce(aimDir * Weapon.Recoil, ForceMode2D.Impulse);
+        if (playerBody == null || Weapon.Recoil <= 0f) return;
+        playerBody.AddForce(aimDir * Weapon.Recoil, ForceMode2D.Impulse);
     }
 
     public void StartReload()

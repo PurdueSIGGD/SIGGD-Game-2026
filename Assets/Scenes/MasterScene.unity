@@ -1217,10 +1217,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Container
       objectReference: {fileID: 0}
-    - target: {fileID: 1074020922669064056, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7392582829361785645, guid: e6e51fae599a603448f156a6d45553a7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.16
