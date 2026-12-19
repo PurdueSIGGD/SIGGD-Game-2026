@@ -205,9 +205,11 @@ namespace PlayerSystem
         {
             baseWeaponData = newPrimaryWeapon;
 
-            // requip passive afterwards to apply any passive stat changes to the now new and uncahnged gun but since gun is the only thing that changed we only need to reset and reupdate the gun. this is making me thing maybe a better way of doing this is having all these fuckass switch statements inside an OnValidate() which is stored in the passive itself and then checks some bools for if the passive actually changes those stats to see if running the destroy and recheck is even worth it cuz then the only compute cost is a little but in the editor. fuck now i gotta do that its a lot better i hate it here
-            // the big long ifs will still be needed btw to actually apply the stats this just makes it a little nicer to swap weapons and tools 
-            EquipPassivePrimaryWeapon();
+            // requip passive afterwards to apply any passive stat changes to the now new and uncahnged gun but since gun is the only thing that changed we only need to reset and reupdate the gun. only if the current passive actually affects the weapon
+            if (curPassive.WeaponStatsEdited)
+            {
+                EquipPassivePrimaryWeapon();
+            }
         }
 
         /// <summary>
@@ -219,7 +221,10 @@ namespace PlayerSystem
         {
             baseToolData = newToolData;
 
-            EquipPassiveTool();
+            if (curPassive.ToolStatsEdited)
+            {
+                EquipPassiveTool();
+            }
         }
 
         /// <summary>
@@ -231,7 +236,10 @@ namespace PlayerSystem
             // probably not actually needed but its here ig
             basePlayerData = newPlayerData;
 
-            EquipPassivePlayer();
+            if (curPassive.PlayerStatsEdited)
+            {
+                EquipPassivePlayer();
+            }
         }
 
         /// <summary>
