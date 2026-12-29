@@ -8,6 +8,7 @@ public class PrimaryWeapon : ScriptableObject, IEquipment
     public int NumBullets;
     public float Spread; // how much the bullet should deviate from where you are shooting at
     public float ReloadTime;
+    public float ReloadDelay = 0.35f; // how much should it wait before starting the reload .35 is a decent default and im not making passive setters for this cuz like why tf is a passive changing this (maybe it could be fun but we do that later)
     public float Offset; // offset is how much each bullet should be offset from each other in a mult bullet gun
     public float Recoil;
     public int AmmoCapacity;

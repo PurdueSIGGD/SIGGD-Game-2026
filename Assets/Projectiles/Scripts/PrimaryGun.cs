@@ -19,6 +19,7 @@ public class PrimaryGun : MonoBehaviour
     public bool IsReloading;
     public bool IsContinuouslyFiring;
 
+    private float lastFireTime;
     private float nextFireTime;
     private float reloadAccumulator;
     private Coroutine reloadRoutine;
@@ -39,26 +40,42 @@ public class PrimaryGun : MonoBehaviour
 
     private void OnEnable()
     {
-        if (Weapon.AutomaticFiring) 
+        BindInputEvents();
+        playerStats.OnPrimaryWeaponDataChanged += HandleWeaponDataChanged;
+    }
+
+    private void OnDisable()
+    {
+        UnbindInputEvents();
+
+        playerStats.OnPrimaryWeaponDataChanged -= HandleWeaponDataChanged;
+
+        StopReload();
+    }
+
+    private void BindInputEvents()
+    {
+        UnbindInputEvents();
+
+        if (Weapon.AutomaticFiring)
         {
             input.FirePressed += StartSustainedFire;
             input.FireReleased += EndSustainedFire;
         }
         else
         {
-            input.FireReleased += Fire;
+            input.FirePressed += Fire;
         }
-        playerStats.OnPrimaryWeaponDataChanged += HandleWeaponDataChanged;
     }
 
-    private void OnDisable()
+    private void UnbindInputEvents()
     {
+        input.FirePressed -= StartSustainedFire;
+        input.FireReleased -= EndSustainedFire;
         input.FirePressed -= Fire;
-        IsReloading = false;
-        reloadAccumulator = 0f;
-        reloadRoutine = null;
+        input.FireReleased -= Fire;
 
-        playerStats.OnPrimaryWeaponDataChanged -= HandleWeaponDataChanged;
+        IsContinuouslyFiring = false;
     }
 
     private void Start()
@@ -67,7 +84,7 @@ public class PrimaryGun : MonoBehaviour
         {
             CurrentAmmo = Weapon.AmmoCapacity;
             if (Weapon.FireSpeed == 0) {Weapon.FireSpeed = 1;}
-            nextFireTime = 1/Weapon.FireSpeed;
+            nextFireTime = Time.time; // 1/Weapon.FireSpeed;
         }
         else
         {
@@ -78,23 +95,38 @@ public class PrimaryGun : MonoBehaviour
         EquipWeapon(Weapon);
     }
 
-    // the F students... theyre the engineers
     private void Update()
     {
         if (Weapon == null) return;
-        if (IsContinuouslyFiring) Fire();
+        if (IsContinuouslyFiring)
+        {
+            Fire();
+            return;
+        }
+        if (!IsReloading && CurrentAmmo < Weapon.AmmoCapacity && Time.time - lastFireTime >= Weapon.ReloadDelay)
+        {
+            StartReload();
+        }
     }
 
     private void Fire()
     {
-        if (CurrentAmmo <= 0 || nextFireTime < 1/Weapon.FireSpeed)
+        if (Time.time < nextFireTime)
         {
-            AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
             return;
         }
-        nextFireTime = 0;
+
+        if (CurrentAmmo <= 0)
+        {
+            AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
+            StartReload();
+            return;
+        }
+
+        StopReload();
 
         nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
+        lastFireTime = Time.time;
 
         /*
         Vector2 mouseScreenPosition = InputManager.Instance.PointerScreenPosition;
@@ -103,7 +135,6 @@ public class PrimaryGun : MonoBehaviour
         Vector2 aimDir = ((Vector2)((Vector3)targetPos - FirePoint.position)).normalized;
         if (aimDir == Vector2.zero) aimDir = Vector2.right;
         */
-
 
         Vector2 aimDir = -(armRotatePoint.position - FirePoint.position).normalized;
 
@@ -118,12 +149,11 @@ public class PrimaryGun : MonoBehaviour
         }
         CurrentAmmo--;
         ApplyRecoil(-aimDir);
-
-        StartReload();
     }
 
     private void StartSustainedFire()
     {
+        StopReload();
         IsContinuouslyFiring = true;
     }
 
@@ -161,6 +191,21 @@ public class PrimaryGun : MonoBehaviour
     private void HandleWeaponDataChanged()
     {
         Weapon = playerStats.GetPrimaryWeaponData();
+
+        // when data changes the automatic/non automatic might change so change listeners
+        BindInputEvents();
+    }
+
+    // end all the routines on the disabling of this object
+    public void StopReload()
+    {
+        if (reloadRoutine != null)
+        {
+            StopCoroutine(reloadRoutine);
+            reloadRoutine = null;
+        }
+        IsReloading = false;
+        reloadAccumulator = 0f;
     }
 
     public void StartReload()
@@ -199,13 +244,7 @@ public class PrimaryGun : MonoBehaviour
     {
         if (newWeapon == null) return;
 
-        if (reloadRoutine != null)
-        {
-            StopCoroutine(reloadRoutine);
-            reloadRoutine = null;
-        }
-        IsReloading = false;
-        reloadAccumulator = 0f;
+        StopReload();
 
         // apply any passive effects that might exist onto the weapon and then equip and use that
         playerStats.SetPrimaryWeaponData(newWeapon);
@@ -242,5 +281,8 @@ public class PrimaryGun : MonoBehaviour
 
             curWeaponVisual.transform.SetParent(weaponHolderTransform, true);
         }
+
+        // because the weapon could swap from automatic to non automatic swap listeners
+        BindInputEvents();
     }
 }
