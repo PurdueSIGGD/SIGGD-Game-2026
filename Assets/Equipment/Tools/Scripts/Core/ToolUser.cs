@@ -26,12 +26,24 @@ public class ToolUser : MonoBehaviour
     {
         input.UseToolPressed += HandleUse;
         input.UseToolAltPressed += HandleUseAlt;
+
+        playerStats.OnToolDataChanged += HandleToolDataChanged;
     }
 
     void OnDisable()
     {
         input.UseToolPressed -= HandleUse;
         input.UseToolAltPressed -= HandleUseAlt;
+
+        playerStats.OnToolDataChanged -= HandleToolDataChanged;
+    }
+
+    private void HandleToolDataChanged()
+    {
+        secondaryTool = activeTool.GetComponent<Tool>();
+
+        // set the tool data to the updated data from playerStats
+        secondaryTool.SetToolData(playerStats.GetToolData());
     }
 
     public void SetTool(Tool tool)
@@ -74,7 +86,11 @@ public class ToolUser : MonoBehaviour
         {
             projectileTool.Equip(firePoint, armRotatePoint);
         }
-        // else if (SecondaryTool is MeleeTool) // will need to be added eventually
-        
+        // else if (SecondaryTool is MeleeTool) // will need to be added eventually   
+    }
+
+    public Tool GetTool()
+    {
+        return secondaryTool;
     }
 }

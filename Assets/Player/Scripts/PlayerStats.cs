@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using System;
 
 namespace PlayerSystem
 {
@@ -17,14 +19,23 @@ namespace PlayerSystem
         private PrimaryWeapon curWeaponData;
         private ToolData curToolData;
 
+        // these actions fire when their corrosponding data is updated and the corrosponding scripts that use that data see that and update their references
+        public event Action OnPlayerDataChanged;
+        public event Action OnPrimaryWeaponDataChanged;
+        public event Action OnToolDataChanged;
+
         #region Private Methods
         private void Awake()
         {
-            if (basePlayerData != null) curPlayerData = Instantiate(basePlayerData);
+            /*if (basePlayerData != null) curPlayerData = Instantiate(basePlayerData);
             else Debug.LogError("Base player data missing from the PlayerStats script.");
-
             // this call will happen in the shop/equip menu later on when we have those
-            EquipPassive(curPassive);
+            EquipPassive(curPassive);*/
+        }
+
+        private void Start()
+        {
+            StartCoroutine(WaitBeforeEquipPassive());
         }
 
         private void OnDestroy()
@@ -91,6 +102,8 @@ namespace PlayerSystem
                         break;
                 }
             }
+
+            OnPlayerDataChanged?.Invoke();
         }
 
         // individual equip methods are for when the data that the passive is affecting gets updated as opposed to the passive itself
@@ -130,6 +143,8 @@ namespace PlayerSystem
                         break;
                 }
             }
+
+            OnPrimaryWeaponDataChanged?.Invoke();
         }
 
         // individual equip methods are for when the data that the passive is affecting gets updated as opposed to the passive itself
@@ -152,6 +167,8 @@ namespace PlayerSystem
                         break;
                 }
             }
+
+            OnToolDataChanged?.Invoke();
         }
 
         private float ChangeStatBy(float ogAmount, ModificationType type, float changeAmount)
@@ -173,6 +190,20 @@ namespace PlayerSystem
             }
 
             return newAmount;
+        }
+
+        // random fuckass cortuine to make it wait before doing the equip passive bs
+        // this wont be needed come 
+        private IEnumerator WaitBeforeEquipPassive()
+        {
+            yield return null;
+
+            //if (basePlayerData != null) curPlayerData = Instantiate(basePlayerData);
+            //else Debug.LogError("Base player data missing from the PlayerStats script.");
+            // this call will happen in the shop/equip menu later on when we have those
+            //EquipPassive(curPassive);
+
+            EquipPassiveTool();
         }
         #endregion
 
@@ -223,6 +254,7 @@ namespace PlayerSystem
 
         /// <summary>
         /// Most likely this wont be needed as the PlayerData shouldn't be radically changing during runtime but just in case
+        /// (does the same thing as SetToolData and SetWeaponData)
         /// </summary>
         /// <param name="newPlayerData"></param>
         public void SetPlayerData(PlayerData newPlayerData)

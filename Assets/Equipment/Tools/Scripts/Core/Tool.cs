@@ -16,6 +16,7 @@ public abstract class Tool : MonoBehaviour
     // getters and setters for tool data so that the Equip tool method can change it in accordance with what the current passive changes
     public void SetToolData(ToolData newToolData)
     {
+        Debug.Log("HELLO?");
         data = newToolData;
     }
 

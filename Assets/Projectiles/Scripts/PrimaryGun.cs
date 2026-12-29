@@ -39,6 +39,18 @@ public class PrimaryGun : MonoBehaviour
     private void OnEnable()
     {
         input.FirePressed += Fire;
+
+        playerStats.OnPrimaryWeaponDataChanged += HandleWeaponDataChanged;
+    }
+
+    private void OnDisable()
+    {
+        input.FirePressed -= Fire;
+        IsReloading = false;
+        reloadAccumulator = 0f;
+        reloadRoutine = null;
+
+        playerStats.OnPrimaryWeaponDataChanged -= HandleWeaponDataChanged;
     }
 
     private void Start()
@@ -56,6 +68,7 @@ public class PrimaryGun : MonoBehaviour
         EquipWeapon(Weapon);
     }
 
+    // the F students... theyre the engineers
     private void Update()
     {
         if (Weapon == null) return;
@@ -120,6 +133,11 @@ public class PrimaryGun : MonoBehaviour
     {
         if (playerBody == null || Weapon.Recoil <= 0f) return;
         playerBody.AddForce(aimDir * Weapon.Recoil, ForceMode2D.Impulse);
+    }
+
+    private void HandleWeaponDataChanged()
+    {
+        Weapon = playerStats.GetPrimaryWeaponData();
     }
 
     public void StartReload()
@@ -201,13 +219,5 @@ public class PrimaryGun : MonoBehaviour
 
             curWeaponVisual.transform.SetParent(weaponHolderTransform, true);
         }
-    }
-
-    private void OnDisable()
-    {
-        input.FirePressed -= Fire;
-        IsReloading = false;
-        reloadAccumulator = 0f;
-        reloadRoutine = null;
     }
 }
