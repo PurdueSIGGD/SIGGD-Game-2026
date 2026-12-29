@@ -35,6 +35,7 @@ namespace PlayerSystem
 
         private void Start()
         {
+            EquipPassivePlayer();
             StartCoroutine(WaitBeforeEquipPassive());
         }
 

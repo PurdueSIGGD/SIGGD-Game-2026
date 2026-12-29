@@ -11,6 +11,7 @@ namespace PlayerSystem
         [SerializeField] private PlayerData stats;
         private PlayerHealth playerHealth;
         private PlayerController playerController;
+        private PlayerStats playerStats;
 
         private float ghostSpeed;
         private bool isGhost = false;
@@ -28,8 +29,19 @@ namespace PlayerSystem
             playerCollider = GetComponent<Collider2D>();
             playerHealth = GetComponent<PlayerHealth>();
             playerController = GetComponent<PlayerController>();
+            playerStats = GetComponent<PlayerStats>();
             bossLayer = LayerMask.NameToLayer("Boss");
             ghostSpeed = 0;
+        }
+
+        private void OnEnable()
+        {
+            playerStats.OnPlayerDataChanged += HandlePlayerDataChanged;
+        }
+
+        private void OnDisable()
+        {
+            playerStats.OnPlayerDataChanged -= HandlePlayerDataChanged;
         }
 
         void FixedUpdate()
@@ -58,6 +70,11 @@ namespace PlayerSystem
                     RemovePlayer();
                 }
             }
+        }
+
+        private void HandlePlayerDataChanged()
+        {
+            stats = playerStats.GetPlayerData();
         }
 
         /// <summary>
