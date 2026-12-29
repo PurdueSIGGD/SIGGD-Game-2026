@@ -40,6 +40,7 @@ namespace PlayerSystem
         public bool WasBrakeReleasedThisFrame => brakeAction.WasReleasedThisFrame();
 
         public event Action FirePressed;
+        public event Action FireReleased;
         public event Action UseToolPressed;
         public event Action UseToolAltPressed;
 
@@ -62,6 +63,7 @@ namespace PlayerSystem
         void OnEnable()
         {
             fireAction.performed += OnFirePerformed;
+            fireAction.canceled += OnFireReleasePerformed;
             useToolAction.performed += OnUseToolPerformed;
             useToolAltAction.performed += OnUseToolAltPerformed;
         }
@@ -69,6 +71,7 @@ namespace PlayerSystem
         void OnDisable()
         {
             fireAction.performed -= OnFirePerformed;
+            fireAction.canceled -= OnFireReleasePerformed;
             useToolAction.performed -= OnUseToolPerformed;
             useToolAltAction.performed -= OnUseToolAltPerformed;
         }
@@ -117,6 +120,7 @@ namespace PlayerSystem
         }
 
         private void OnFirePerformed(InputAction.CallbackContext context) => FirePressed?.Invoke();
+        private void OnFireReleasePerformed(InputAction.CallbackContext context) => FireReleased?.Invoke();
 
         private void OnUseToolPerformed(InputAction.CallbackContext context) => UseToolPressed?.Invoke();
 
