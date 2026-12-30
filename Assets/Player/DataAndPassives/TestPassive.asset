@@ -17,13 +17,13 @@ MonoBehaviour:
   Modifiers:
   - Stat: 0
     Type: 0
-    Amount: 50
+    Amount: 0
   - Stat: 13
     Type: 0
-    Amount: 100
+    Amount: 0
   - Stat: 15
     Type: 0
-    Amount: 10
+    Amount: 0
   playerStatsEdited: 1
   weaponStatsEdited: 1
   toolStatsEdited: 1

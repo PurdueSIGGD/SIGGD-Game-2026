@@ -84,7 +84,8 @@ public class PrimaryGun : MonoBehaviour
         {
             CurrentAmmo = Weapon.AmmoCapacity;
             if (Weapon.FireSpeed == 0) {Weapon.FireSpeed = 1;}
-            nextFireTime = Time.time; // 1/Weapon.FireSpeed;
+            nextFireTime = Time.time;
+            lastFireTime = Time.time;
         }
         else
         {

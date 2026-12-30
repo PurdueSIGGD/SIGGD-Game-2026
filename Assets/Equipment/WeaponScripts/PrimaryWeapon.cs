@@ -5,7 +5,7 @@ public class PrimaryWeapon : ScriptableObject, IEquipment
 {
     public ProjectileScriptableObject Projectile;
     public string WeaponName;
-    public int NumBullets;
+    public int NumBullets; // how many bullets should shoot when you fire. ammo only decreses by one no matter how many bullets are fired. should really only be 1 unless you got a shotgun
     public float Spread; // how much the bullet should deviate from where you are shooting at
     public float ReloadTime;
     public float ReloadDelay = 0.35f; // how much should it wait before starting the reload .35 is a decent default and im not making passive setters for this cuz like why tf is a passive changing this (maybe it could be fun but we do that later)
