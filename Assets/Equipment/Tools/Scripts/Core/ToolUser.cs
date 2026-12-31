@@ -12,9 +12,12 @@ public class ToolUser : MonoBehaviour
 
     private PlayerInputHandler input;
 
+    private PlayerStats playerStats;
+
     void Awake()
     {
         input = GetComponentInParent<PlayerInputHandler>();
+        playerStats = GetComponentInParent<PlayerStats>();
 
         EquipTool(SecondaryToolObject);
     }
@@ -23,12 +26,24 @@ public class ToolUser : MonoBehaviour
     {
         input.UseToolPressed += HandleUse;
         input.UseToolAltPressed += HandleUseAlt;
+
+        playerStats.OnToolDataChanged += HandleToolDataChanged;
     }
 
     void OnDisable()
     {
         input.UseToolPressed -= HandleUse;
         input.UseToolAltPressed -= HandleUseAlt;
+
+        playerStats.OnToolDataChanged -= HandleToolDataChanged;
+    }
+
+    private void HandleToolDataChanged()
+    {
+        secondaryTool = activeTool.GetComponent<Tool>();
+
+        // set the tool data to the updated data from playerStats
+        secondaryTool.SetToolData(playerStats.GetToolData());
     }
 
     public void SetTool(Tool tool)
@@ -58,6 +73,12 @@ public class ToolUser : MonoBehaviour
 
         secondaryTool = activeTool.GetComponent<Tool>();
 
+        // send the current tool data into playerStats so any passive modifiers are applied properly
+        playerStats.SetToolData(secondaryTool.GetToolData());
+
+        // then override the new secondaryTool data with the updated data from playerStats
+        secondaryTool.SetToolData(playerStats.GetToolData());
+
         // might not actually be needed depends on if we make a "shooter for the misc"
         WeaponPrefabTransformHolder holder = GetComponent<WeaponPrefabTransformHolder>();
 
@@ -65,7 +86,11 @@ public class ToolUser : MonoBehaviour
         {
             projectileTool.Equip(firePoint, armRotatePoint);
         }
-        // else if (SecondaryTool is MeleeTool) // will need to be added eventually
-        
+        // else if (SecondaryTool is MeleeTool) // will need to be added eventually   
+    }
+
+    public Tool GetTool()
+    {
+        return secondaryTool;
     }
 }

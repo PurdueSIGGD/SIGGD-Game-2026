@@ -9,6 +9,7 @@ namespace PlayerSystem
         [SerializeField] private Rigidbody2D rb;
         private PlayerHealth playerHealth;
         private PlayerInputHandler input;
+        private PlayerStats playerStats;
         private Vector2 currentInputVector;
 
         private float storedSpeed = 0f;
@@ -24,9 +25,22 @@ namespace PlayerSystem
             if (rb == null) rb = GetComponent<Rigidbody2D>();
             playerHealth = GetComponent<PlayerHealth>();
             input = GetComponent<PlayerInputHandler>();
+            playerStats = GetComponent<PlayerStats>();
 
             rb.linearDamping = 0f; // set to zero currently because of space
             rb.mass = stats.Mass; // from PlayerData.cs
+        }
+
+        private void OnEnable()
+        {
+            playerStats.OnPlayerDataChanged += HandlePlayerDataChanged;
+        }
+
+        private void OnDisable()
+        {
+            hadLastInput = false;
+            currentInputVector = Vector2.zero;
+            playerStats.OnPlayerDataChanged -= HandlePlayerDataChanged;
         }
 
         // Update is called once per frame
@@ -54,12 +68,6 @@ namespace PlayerSystem
             {
                 cooldown -= 1f * Time.deltaTime;
             }
-        }
-
-        private void OnDisable()
-        {
-            hadLastInput = false;
-            currentInputVector = Vector2.zero;
         }
 
         private void FixedUpdate()
@@ -129,7 +137,10 @@ namespace PlayerSystem
             {
                 rb.linearVelocity = velocity.normalized * stats.MaxVelocity;
             }
-
+        }
+        private void HandlePlayerDataChanged()
+        {
+            stats = playerStats.GetPlayerData();
         }
 
         /// <summary>

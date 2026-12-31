@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1125597714930001792}
   - component: {fileID: 8623609212106982689}
-  - component: {fileID: 135970595705368530}
   m_Layer: 0
   m_Name: PlayerArm - Front
   m_TagString: Untagged
@@ -93,21 +92,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &135970595705368530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 860564903748930069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e9295c04bd1f174f9ea6acb2abd4d95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAiming
-  CanLook: 1
-  spriteAngleOffset: 180
-  playerCamera: {fileID: 0}
 --- !u!1 &1963195391691017614
 GameObject:
   m_ObjectHideFlags: 0
@@ -208,7 +192,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7680011871215750500}
-  - component: {fileID: 8496206215030308866}
+  - component: {fileID: 8034165175833101308}
   m_Layer: 0
   m_Name: Arm Rotate Point
   m_TagString: Untagged
@@ -232,7 +216,7 @@ Transform:
   - {fileID: 1125597714930001792}
   m_Father: {fileID: 3842481533645907128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8496206215030308866
+--- !u!114 &8034165175833101308
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -241,10 +225,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2056709172263124307}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc98ecdc4b8de6548aa5ca639de73c72, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e9295c04bd1f174f9ea6acb2abd4d95, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RotateArmToMouse
-  angleOffset: 180
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAiming
+  CanLook: 1
+  spriteAngleOffset: 180
   playerCamera: {fileID: 0}
 --- !u!1 &5651614023749238947
 GameObject:
@@ -694,7 +679,7 @@ MonoBehaviour:
   FirePoint: {fileID: 0}
   armRotatePoint: {fileID: 7680011871215750500}
   curWeaponVisual: {fileID: 0}
-  PlayerBody: {fileID: 3380938587474817520}
+  playerBody: {fileID: 0}
   CurrentAmmo: 0
   IsReloading: 0
 --- !u!114 &1411501873943394296

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e41f4fe741ddf5b7a9898786b629ea6, type: 3}
   m_Name: BombThrowerData
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
-  <toolName>k__BackingField: BombThrower
-  <cooldown>k__BackingField: 1
-  <sprite>k__BackingField: {fileID: 0}
+  <ToolName>k__BackingField: 
+  <Cooldown>k__BackingField: 5
+  <Sprite>k__BackingField: {fileID: 0}

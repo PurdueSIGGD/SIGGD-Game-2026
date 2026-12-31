@@ -9,8 +9,19 @@ public abstract class Tool : MonoBehaviour
     public void Use()
     {
         if (Time.time < nextUseTime) return;
-        nextUseTime = Time.time + data.cooldown;
+        nextUseTime = Time.time + data.Cooldown;
         OnUse();
+    }
+
+    // getters and setters for tool data so that the Equip tool method can change it in accordance with what the current passive changes
+    public void SetToolData(ToolData newToolData)
+    {
+        data = newToolData;
+    }
+
+    public ToolData GetToolData()
+    {
+        return data;
     }
 
     public virtual void UseAlt() {}

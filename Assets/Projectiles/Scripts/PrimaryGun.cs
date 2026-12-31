@@ -13,39 +13,69 @@ public class PrimaryGun : MonoBehaviour
     [SerializeField] private Transform armRotatePoint;
     [SerializeField] private GameObject curWeaponVisual;
 
-    public Rigidbody2D PlayerBody;
+    private Rigidbody2D playerBody;
 
     public int CurrentAmmo;
     public bool IsReloading;
     public bool IsContinuouslyFiring;
 
+    private float lastFireTime;
     private float nextFireTime;
     private float reloadAccumulator;
     private Coroutine reloadRoutine;
     private PlayerInputHandler input;
 
+    private PlayerStats playerStats;
+
     private void Awake()
     {
         if (FirePoint == null) FirePoint = transform;
-        if (PlayerBody == null) PlayerBody = GetComponent<Rigidbody2D>();
 
+        playerBody = GetComponentInParent<Rigidbody2D>();
         input = GetComponentInParent<PlayerInputHandler>();
+        playerStats = GetComponentInParent<PlayerStats>();
 
         weaponHolderTransform = gameObject.transform;
     }
 
     private void OnEnable()
     {
-        if (Weapon.AutomaticFiring) 
+        BindInputEvents();
+        playerStats.OnPrimaryWeaponDataChanged += HandleWeaponDataChanged;
+    }
+
+    private void OnDisable()
+    {
+        UnbindInputEvents();
+
+        playerStats.OnPrimaryWeaponDataChanged -= HandleWeaponDataChanged;
+
+        StopReload();
+    }
+
+    private void BindInputEvents()
+    {
+        UnbindInputEvents();
+
+        if (Weapon.AutomaticFiring)
         {
             input.FirePressed += StartSustainedFire;
             input.FireReleased += EndSustainedFire;
         }
         else
         {
-            input.FireReleased += Fire;
+            input.FirePressed += Fire;
         }
-        
+    }
+
+    private void UnbindInputEvents()
+    {
+        input.FirePressed -= StartSustainedFire;
+        input.FireReleased -= EndSustainedFire;
+        input.FirePressed -= Fire;
+        input.FireReleased -= Fire;
+
+        IsContinuouslyFiring = false;
     }
 
     private void Start()
@@ -54,7 +84,8 @@ public class PrimaryGun : MonoBehaviour
         {
             CurrentAmmo = Weapon.AmmoCapacity;
             if (Weapon.FireSpeed == 0) {Weapon.FireSpeed = 1;}
-            nextFireTime = 1/Weapon.FireSpeed;
+            nextFireTime = Time.time;
+            lastFireTime = Time.time;
         }
         else
         {
@@ -68,19 +99,35 @@ public class PrimaryGun : MonoBehaviour
     private void Update()
     {
         if (Weapon == null) return;
-        if (IsContinuouslyFiring) Fire();
+        if (IsContinuouslyFiring)
+        {
+            Fire();
+            return;
+        }
+        if (!IsReloading && CurrentAmmo < Weapon.AmmoCapacity && Time.time - lastFireTime >= Weapon.ReloadDelay)
+        {
+            StartReload();
+        }
     }
 
     private void Fire()
     {
-        if (CurrentAmmo <= 0 || nextFireTime < 1/Weapon.FireSpeed)
+        if (Time.time < nextFireTime)
         {
-            AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
             return;
         }
-        nextFireTime = 0;
+
+        if (CurrentAmmo <= 0)
+        {
+            AudioManager.PlayOneShot(AudioEvents.Sound_Effects.Player.Gun.FirstGun.FirstGun_CantShoot);
+            StartReload();
+            return;
+        }
+
+        StopReload();
 
         nextFireTime = Time.time + 1f / Mathf.Max(Weapon.FireSpeed, 0.01f);
+        lastFireTime = Time.time;
 
         /*
         Vector2 mouseScreenPosition = InputManager.Instance.PointerScreenPosition;
@@ -89,7 +136,6 @@ public class PrimaryGun : MonoBehaviour
         Vector2 aimDir = ((Vector2)((Vector3)targetPos - FirePoint.position)).normalized;
         if (aimDir == Vector2.zero) aimDir = Vector2.right;
         */
-
 
         Vector2 aimDir = -(armRotatePoint.position - FirePoint.position).normalized;
 
@@ -104,12 +150,11 @@ public class PrimaryGun : MonoBehaviour
         }
         CurrentAmmo--;
         ApplyRecoil(-aimDir);
-
-        StartReload();
     }
 
     private void StartSustainedFire()
     {
+        StopReload();
         IsContinuouslyFiring = true;
     }
 
@@ -140,8 +185,28 @@ public class PrimaryGun : MonoBehaviour
 
     private void ApplyRecoil(Vector2 aimDir)
     {
-        if (PlayerBody == null || Weapon.Recoil <= 0f) return;
-        PlayerBody.AddForce(aimDir * Weapon.Recoil, ForceMode2D.Impulse);
+        if (playerBody == null || Weapon.Recoil <= 0f) return;
+        playerBody.AddForce(aimDir * Weapon.Recoil, ForceMode2D.Impulse);
+    }
+
+    private void HandleWeaponDataChanged()
+    {
+        Weapon = playerStats.GetPrimaryWeaponData();
+
+        // when data changes the automatic/non automatic might change so change listeners
+        BindInputEvents();
+    }
+
+    // end all the routines on the disabling of this object
+    public void StopReload()
+    {
+        if (reloadRoutine != null)
+        {
+            StopCoroutine(reloadRoutine);
+            reloadRoutine = null;
+        }
+        IsReloading = false;
+        reloadAccumulator = 0f;
     }
 
     public void StartReload()
@@ -180,15 +245,12 @@ public class PrimaryGun : MonoBehaviour
     {
         if (newWeapon == null) return;
 
-        if (reloadRoutine != null)
-        {
-            StopCoroutine(reloadRoutine);
-            reloadRoutine = null;
-        }
-        IsReloading = false;
-        reloadAccumulator = 0f;
+        StopReload();
 
-        Weapon = newWeapon;
+        // apply any passive effects that might exist onto the weapon and then equip and use that
+        playerStats.SetPrimaryWeaponData(newWeapon);
+
+        Weapon = playerStats.GetPrimaryWeaponData();
         CurrentAmmo = Weapon.AmmoCapacity;
 
         // spawn and update new weapon visual
@@ -220,13 +282,8 @@ public class PrimaryGun : MonoBehaviour
 
             curWeaponVisual.transform.SetParent(weaponHolderTransform, true);
         }
-    }
 
-    private void OnDisable()
-    {
-        input.FirePressed -= Fire;
-        IsReloading = false;
-        reloadAccumulator = 0f;
-        reloadRoutine = null;
+        // because the weapon could swap from automatic to non automatic swap listeners
+        BindInputEvents();
     }
 }

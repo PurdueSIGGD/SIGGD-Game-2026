@@ -15,13 +15,24 @@ namespace PlayerSystem
 
         private PlayerDeath playerDeath;
         private PlayerController playerController;
+        private PlayerStats playerStats;
         private float invincibilityTimer = 0f;
 
         void Awake()
         {
             playerDeath = GetComponent<PlayerDeath>();
             playerController = GetComponent<PlayerController>();
+            playerStats = GetComponent<PlayerStats>();
             CurrentHealth = MaxHealth;
+        }
+        private void OnEnable()
+        {
+            playerStats.OnPlayerDataChanged += HandlePlayerDataChanged;
+        }
+
+        private void OnDisable()
+        {
+            playerStats.OnPlayerDataChanged -= HandlePlayerDataChanged;
         }
 
         void Update()
@@ -30,6 +41,10 @@ namespace PlayerSystem
             {
                 invincibilityTimer = Mathf.Max(invincibilityTimer - Time.deltaTime, 0f);
             }
+        }
+        private void HandlePlayerDataChanged()
+        {
+            stats = playerStats.GetPlayerData();
         }
 
         /// <summary>
