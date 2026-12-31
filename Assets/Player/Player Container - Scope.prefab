@@ -84,6 +84,7 @@ MonoBehaviour:
   curWeaponVisual: {fileID: 0}
   CurrentAmmo: 0
   IsReloading: 0
+  IsContinuouslyFiring: 0
 --- !u!114 &9128597617836642812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,7 +217,7 @@ MonoBehaviour:
   basePlayerData: {fileID: 11400000, guid: 6119088f7668fa141870c6fb0b1e5960, type: 2}
   baseWeaponData: {fileID: 0}
   baseToolData: {fileID: 0}
-  curPassive: {fileID: 11400000, guid: 2276a268ee036c749bd2f604c631f88f, type: 2}
+  curPassive: {fileID: 0}
 --- !u!212 &3889339954743066055
 SpriteRenderer:
   serializedVersion: 2
